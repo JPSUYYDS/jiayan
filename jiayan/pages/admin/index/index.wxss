@@ -1,0 +1,64 @@
+.a-head {
+  background: linear-gradient(165deg, #1C1917, #2B2521);
+  color: #FFFFFF;
+  padding: 30rpx 32rpx 70rpx;
+  border-radius: 0 0 40rpx 40rpx;
+}
+
+.role-pill {
+  display: inline-block;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+  padding: 4rpx 16rpx;
+}
+
+.a-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  margin: 18rpx 0 6rpx;
+}
+
+.a-sub {
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.quick {
+  display: flex;
+  padding: 0 32rpx;
+}
+
+.q-item {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 24rpx 4rpx;
+  text-align: center;
+  margin-right: 14rpx;
+}
+
+.q-item:last-child {
+  margin-right: 0;
+}
+
+.q-ico {
+  font-size: 34rpx;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.q-t {
+  font-size: 21rpx;
+  color: #6B6259;
+}
+
+/* 统计卡可点击（跳转菜单记录管理） */
+.stat-link {
+  cursor: pointer;
+}
+.stat-hover {
+  opacity: 0.75;
+}

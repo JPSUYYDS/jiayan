@@ -1,0 +1,222 @@
+.preview {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 30rpx;
+  padding: 24rpx;
+  margin: 24rpx 32rpx 24rpx;
+}
+
+.pv-tile {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 28rpx;
+  font-size: 54rpx;
+  line-height: 120rpx;
+  text-align: center;
+  margin-right: 24rpx;
+}
+
+.pv-name {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.pv-sub {
+  font-size: 22rpx;
+  color: #A79C90;
+  margin-top: 8rpx;
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+}
+
+.flex1 {
+  flex: 1;
+}
+
+.field-value.sub {
+  font-size: 22rpx;
+  color: #A79C90;
+  font-weight: 400;
+}
+
+.emoji-pick {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.swatches {
+  display: flex;
+}
+
+.swatch {
+  width: 68rpx;
+  height: 48rpx;
+  border-radius: 14rpx;
+  margin-right: 14rpx;
+  border: 3rpx solid transparent;
+}
+
+.swatch.on {
+  border-color: #1B1714;
+}
+
+.ing-empty {
+  font-size: 23rpx;
+  color: #A79C90;
+  background: #FFFFFF;
+  border-radius: 22rpx;
+  padding: 30rpx;
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+
+.add-ing {
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 26rpx;
+  margin-top: 6rpx;
+}
+
+.del-line {
+  text-align: center;
+  font-size: 24rpx;
+  color: #E2542C;
+  padding: 30rpx 0;
+}
+
+.save-btn {
+  width: 100%;
+}
+
+/* 菜品图片 */
+.img-box {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.img-preview {
+  width: 180rpx;
+  height: 140rpx;
+  border-radius: 16rpx;
+  background: #F5EFE9;
+}
+
+.img-empty {
+  width: 180rpx;
+  height: 140rpx;
+  border-radius: 16rpx;
+  background: #F7F3EE;
+  border: 2rpx dashed #D9CFC2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-plus {
+  font-size: 44rpx;
+}
+
+.img-tip {
+  font-size: 20rpx;
+  color: #A79C90;
+  margin-top: 6rpx;
+}
+
+.img-ops {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.img-op {
+  font-size: 23rpx;
+  color: #E2542C;
+  background: #FDEEE7;
+  border-radius: 10rpx;
+  padding: 10rpx 22rpx;
+  text-align: center;
+}
+
+.img-op.danger {
+  color: #FFFFFF;
+  background: #E2542C;
+}
+
+.img-note {
+  font-size: 21rpx;
+  color: #A79C90;
+  margin-top: 10rpx;
+}
+
+/* 食材搜索面板 */
+.ing-picker {
+  background: #FBF7F3;
+  border-radius: 16rpx;
+  padding: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.ing-search {
+  height: 72rpx;
+  line-height: 72rpx;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  color: #1F1A17;
+  margin-bottom: 12rpx;
+}
+
+.ing-result {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 12rpx;
+  border-bottom: 1rpx solid #F0EAE3;
+}
+
+.ing-result:last-child {
+  border-bottom: none;
+}
+
+.ir-name {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1F1A17;
+  width: 160rpx;
+}
+
+.ir-cat {
+  font-size: 21rpx;
+  color: #A79C90;
+  width: 110rpx;
+}
+
+.ir-price {
+  flex: 1;
+  font-size: 22rpx;
+  color: #8A7F72;
+}
+
+.ir-added {
+  font-size: 21rpx;
+  color: #2E9E5B;
+}
+
+.ing-none {
+  padding: 24rpx;
+  text-align: center;
+  color: #A79C90;
+  font-size: 24rpx;
+}
+
+.calc-tip {
+  font-size: 21rpx;
+  color: #A79C90;
+  margin-top: 12rpx;
+}

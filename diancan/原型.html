@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家宴 · 家庭点餐小程序原型</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#EDE6DE;
+    --phone-bg:#FBF7F3;
+    --card:#FFFFFF;
+    --ink:#1B1714;
+    --ink2:#6B6259;
+    --ink3:#A79C90;
+    --brand:#E2542C;
+    --brand2:#FF7A45;
+    --soft:#FDECE5;
+    --line:#EFE6DC;
+    --ok:#2E9E5B;
+    --ok-soft:#E4F4EA;
+    --warn:#C98910;
+    --warn-soft:#FDF2DC;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  body{
+    font-family:var(--font);color:var(--ink);
+    background:
+      radial-gradient(circle at 18% 10%, #FFF6EE 0%, transparent 45%),
+      radial-gradient(circle at 84% 90%, #F1E4D8 0%, transparent 42%),
+      var(--bg);
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:28px;gap:34px;
+  }
+
+  /* ============ 左侧导航 ============ */
+  .nav{
+    width:248px;flex:0 0 auto;align-self:stretch;max-height:calc(100vh - 56px);
+    display:flex;flex-direction:column;padding:22px 16px;
+    background:rgba(255,255,255,.55);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.9);border-radius:22px;
+    box-shadow:0 18px 50px -28px rgba(60,40,25,.45);overflow-y:auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-mark{
+    width:34px;height:34px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(140deg,var(--brand2),var(--brand));
+    display:grid;place-items:center;font-size:17px;
+    box-shadow:0 6px 14px -6px rgba(226,84,44,.8);
+  }
+  .brand-name{font-size:15.5px;font-weight:750;letter-spacing:.3px}
+  .brand-sub{font-size:10.5px;color:var(--ink3);margin-top:2px;letter-spacing:.4px}
+  .group-label{
+    font-size:10px;color:var(--ink3);letter-spacing:1.4px;font-weight:700;
+    margin:18px 0 7px 9px;
+  }
+  .nav-item{
+    display:flex;align-items:center;gap:9px;padding:8.5px 11px;border-radius:11px;
+    font-size:12.5px;color:var(--ink2);cursor:pointer;transition:.16s;
+  }
+  .nav-item i{font-style:normal;font-size:12px;width:17px;text-align:center;opacity:.9}
+  .nav-item:hover{background:rgba(255,255,255,.9);color:var(--ink)}
+  .nav-item.on{background:var(--ink);color:#fff;box-shadow:0 10px 22px -12px rgba(27,23,20,.9)}
+  .nav-foot{
+    margin-top:auto;padding-top:16px;font-size:10.5px;color:var(--ink3);
+    line-height:1.8;border-top:1px solid rgba(0,0,0,.06);
+  }
+  .kbd{display:inline-block;padding:1px 5px;border-radius:4px;background:#fff;
+    border:1px solid var(--line);font-size:10px;color:var(--ink2)}
+
+  /* ============ 手机 ============ */
+  .stage{display:flex;flex-direction:column;align-items:center;gap:14px;flex:0 0 auto}
+  .phone{
+    width:390px;height:844px;background:#0E0C0B;border-radius:54px;padding:11px;
+    box-shadow:0 0 0 2px #26211D, 0 40px 80px -30px rgba(35,22,12,.55), 0 10px 25px -10px rgba(35,22,12,.3);
+    position:relative;
+  }
+  .phone::after{
+    content:"";position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
+    width:118px;height:4px;border-radius:3px;background:#3A342F;
+  }
+  .screen{
+    width:100%;height:100%;background:var(--phone-bg);border-radius:43px;
+    overflow:hidden;display:flex;flex-direction:column;position:relative;
+  }
+  .island{
+    position:absolute;top:9px;left:50%;transform:translateX(-50%);
+    width:104px;height:26px;border-radius:14px;background:#0E0C0B;z-index:80;
+  }
+  .statusbar{
+    height:50px;flex:0 0 auto;display:flex;align-items:flex-end;justify-content:space-between;
+    padding:0 26px 7px;font-size:12.5px;font-weight:650;letter-spacing:.3px;
+    position:relative;z-index:60;
+  }
+  .statusbar.abs{position:absolute;top:0;left:0;right:0;height:50px}
+  .statusbar.light{color:#fff}
+  .sb-right{display:flex;align-items:center;gap:5px}
+  .sb-bat{width:20px;height:10px;border:1.2px solid currentColor;border-radius:3px;position:relative;opacity:.9}
+  .sb-bat::before{content:"";position:absolute;inset:1.6px;right:6px;background:currentColor;border-radius:1px}
+  .sb-bat::after{content:"";position:absolute;right:-3.5px;top:3px;width:1.6px;height:4px;background:currentColor;border-radius:0 1px 1px 0}
+  .bars{display:flex;align-items:flex-end;gap:2px;height:10px}
+  .bars i{width:2.5px;background:currentColor;border-radius:1px;display:block;opacity:.9}
+  .bars i:nth-child(1){height:4px}.bars i:nth-child(2){height:6px}
+  .bars i:nth-child(3){height:8px}.bars i:nth-child(4){height:10px}
+
+  /* 页面壳 */
+  .body{flex:1;overflow-y:auto;overflow-x:hidden;min-height:0}
+  .body::-webkit-scrollbar{width:0}
+
+  .topbar{flex:0 0 auto;padding:2px 18px 14px;display:flex;align-items:center;gap:12px}
+  .topbar .t{font-size:16px;font-weight:750;letter-spacing:.2px}
+  .topbar .s{font-size:11px;color:var(--ink3);margin-top:2px}
+  .topbar .sp{flex:1}
+  .back{
+    width:32px;height:32px;border-radius:50%;border:none;flex:0 0 auto;
+    background:rgba(255,255,255,.24);color:inherit;font-size:16px;line-height:1;
+    display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);padding-bottom:3px;
+  }
+
+  .sec{padding:0 18px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;padding:18px 18px 10px}
+  .sec-head h3{font-size:14.5px;font-weight:750;letter-spacing:.2px}
+  .sec-head span{font-size:11px;color:var(--ink3)}
+
+  /* 首页头 */
+  .hero{
+    position:relative;padding:60px 20px 24px;color:#fff;
+    background:linear-gradient(165deg,#241E1A 0%,#3A2C22 55%,#4C3327 100%);
+    border-radius:0 0 26px 26px;
+  }
+  .hero .hi{font-size:11.5px;color:rgba(255,255,255,.55);letter-spacing:.6px}
+  .hero .big{font-size:21px;font-weight:750;margin:6px 0 15px;letter-spacing:.4px}
+  .search{
+    display:flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.12);
+    border-radius:13px;padding:10px 13px;font-size:12.5px;color:rgba(255,255,255,.5);
+  }
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;padding:7px 14px;border-radius:20px;font-size:12px;
+    background:#fff;color:var(--ink2);border:1px solid var(--line);cursor:pointer;
+  }
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+
+  /* 菜品卡 */
+  .dish{
+    display:flex;gap:12px;padding:11px;margin-bottom:10px;background:#fff;border-radius:17px;
+    box-shadow:0 1px 2px rgba(60,40,25,.05);cursor:pointer;transition:.18s;
+  }
+  .dish:active{transform:scale(.985)}
+  .thumb{
+    width:88px;height:88px;border-radius:13px;flex:0 0 auto;position:relative;
+    display:grid;place-items:center;font-size:34px;overflow:hidden;
+  }
+  .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.1))}
+  .dish-info{flex:1;min-width:0;display:flex;flex-direction:column}
+  .dish-info h4{font-size:14.5px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .dish-info p{
+    font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .dish-foot{display:flex;align-items:flex-end;margin-top:auto;padding-top:8px}
+  .price{font-size:16px;font-weight:780;color:var(--brand);letter-spacing:-.3px}
+  .price small{font-size:10.5px;font-weight:600;margin-right:1px}
+  .price-unit{font-size:10.5px;color:var(--ink3);margin-left:6px}
+  .tag{display:inline-flex;align-items:center;padding:1.5px 6px;border-radius:5px;font-size:9.5px;font-weight:650;letter-spacing:.2px}
+  .tag-hot{background:var(--soft);color:var(--brand)}
+  .tag-ok{background:var(--ok-soft);color:var(--ok)}
+  .tag-warn{background:var(--warn-soft);color:var(--warn)}
+  .tag-gray{background:#F3EFEA;color:var(--ink3)}
+  .add{
+    width:28px;height:28px;border-radius:50%;border:none;flex:0 0 auto;margin-left:8px;
+    background:linear-gradient(140deg,var(--brand2),var(--brand));color:#fff;
+    font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer;
+    box-shadow:0 5px 12px -6px rgba(226,84,44,.95);padding-bottom:1px;
+  }
+  .add:active{transform:scale(.9)}
+
+  /* tabbar */
+  .tabbar{
+    flex:0 0 auto;height:70px;display:flex;align-items:flex-start;padding-top:9px;
+    background:rgba(255,255,255,.95);border-top:1px solid var(--line);backdrop-filter:blur(14px);
+  }
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-size:10px;color:var(--ink3);cursor:pointer;font-weight:550}
+  .tab svg{width:21px;height:21px;stroke:var(--ink3);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tab.on{color:var(--brand);font-weight:700}
+  .tab.on svg{stroke:var(--brand)}
+
+  /* 购物车浮动条 */
+  .cartbar{
+    position:absolute;left:14px;right:14px;bottom:80px;height:56px;z-index:40;
+    background:#1F1A17;border-radius:16px;display:flex;align-items:center;
+    padding:0 7px 0 14px;gap:11px;cursor:pointer;
+    box-shadow:0 16px 30px -14px rgba(27,23,20,.85);
+  }
+  .cart-ico{
+    width:34px;height:34px;border-radius:11px;flex:0 0 auto;position:relative;
+    background:linear-gradient(140deg,var(--brand2),var(--brand));
+    display:grid;place-items:center;font-size:16px;
+  }
+  .badge{
+    position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;
+    border-radius:9px;background:#fff;color:var(--brand);font-size:9.5px;font-weight:800;
+    display:grid;place-items:center;border:1.5px solid #1F1A17;
+  }
+  .cart-txt{flex:1;color:#fff}
+  .cart-txt b{font-size:15px;font-weight:750;letter-spacing:-.2px}
+  .cart-txt span{font-size:10px;color:rgba(255,255,255,.45);display:block;margin-top:1px}
+  .cart-go{
+    height:42px;padding:0 17px;border-radius:12px;border:none;
+    background:linear-gradient(140deg,var(--brand2),var(--brand));color:#fff;
+    font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);
+  }
+
+  /* 详情页 */
+  .detail-hero{
+    height:252px;position:relative;display:grid;place-items:center;font-size:80px;
+    border-radius:0 0 26px 26px;overflow:hidden;
+  }
+  .detail-hero .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.42),transparent 62%)}
+  .detail-hero .emo{position:relative;z-index:2;filter:drop-shadow(0 14px 24px rgba(0,0,0,.25))}
+  .fback{position:absolute;top:56px;left:16px;z-index:70}
+  .sheet{background:var(--phone-bg);border-radius:22px 22px 0 0;margin-top:-22px;position:relative;z-index:5;padding-bottom:14px}
+  .d-title{display:flex;align-items:flex-start;gap:10px;padding:20px 18px 0}
+  .d-title h2{font-size:20px;font-weight:780;letter-spacing:.2px}
+  .d-title .sub{font-size:11.5px;color:var(--ink3);margin-top:5px}
+  .d-desc{font-size:12.5px;color:var(--ink2);line-height:1.7;padding:12px 18px 0}
+
+  .material{background:#fff;border-radius:16px;padding:2px 14px;margin:0 18px}
+  .mat-row{display:flex;align-items:center;gap:10px;padding:10.5px 0;border-bottom:1px solid #F7F1EA;font-size:12.5px}
+  .mat-row:last-of-type{border-bottom:none}
+  .mat-row .dot{width:6px;height:6px;border-radius:50%;background:var(--brand2);flex:0 0 auto}
+  .mat-row .nm{flex:1;font-weight:550}
+  .mat-row .qty{color:var(--ink3);font-size:11.5px;width:62px;text-align:right}
+  .mat-row .cost{color:var(--ink2);font-size:11.5px;width:52px;text-align:right;font-variant-numeric:tabular-nums}
+  .mat-total{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px dashed #EFE6DC;font-size:11.5px;color:var(--ink3)}
+  .mat-total b{color:var(--ink);font-size:13.5px;font-variant-numeric:tabular-nums}
+
+  .opt-row{display:flex;flex-wrap:wrap;gap:7px;padding:0 18px}
+  .opt{padding:7px 13px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:11.5px;color:var(--ink2);cursor:pointer}
+  .opt.on{background:var(--soft);border-color:#F8C7B4;color:var(--brand);font-weight:650}
+
+  .bottombar{
+    flex:0 0 auto;padding:10px 16px 22px;background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;
+  }
+  .stepper{display:flex;align-items:center;background:#F5F0EA;border-radius:10px;height:38px}
+  .stepper button{width:33px;height:38px;border:none;background:transparent;font-size:17px;color:var(--ink2);cursor:pointer;font-family:var(--font)}
+  .stepper span{min-width:22px;text-align:center;font-size:13.5px;font-weight:700}
+  .btn{
+    height:46px;border-radius:13px;border:none;background:var(--ink);color:#fff;
+    font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);
+    display:grid;place-items:center;padding:0 20px;letter-spacing:.2px;
+  }
+  .btn-brand{background:linear-gradient(140deg,var(--brand2),var(--brand));box-shadow:0 12px 24px -14px rgba(226,84,44,.95)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:650}
+
+  /* 时间轴 */
+  .tl{padding:18px 18px 14px;background:#fff;border-radius:16px;margin:0 18px}
+  .tl-item{display:flex;gap:13px;position:relative;padding-bottom:19px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:8px;top:20px;bottom:0;width:1.5px;background:#EFE6DC}
+  .tl-item:last-child::before{display:none}
+  .tl-dot{width:17px;height:17px;border-radius:50%;flex:0 0 auto;margin-top:1px;
+    background:#EFE6DC;display:grid;place-items:center;font-size:9px;color:#fff;z-index:1}
+  .tl-item.done .tl-dot{background:var(--ok)}
+  .tl-item.now .tl-dot{background:var(--brand);box-shadow:0 0 0 4px var(--soft)}
+  .tl-item.done::before{background:#BFE3CB}
+  .tl-txt{flex:1}
+  .tl-txt b{font-size:13px;font-weight:700;display:block}
+  .tl-item:not(.done):not(.now) .tl-txt b{color:var(--ink3);font-weight:600}
+  .tl-txt span{font-size:11px;color:var(--ink3);display:block;margin-top:3px;line-height:1.5}
+
+  /* 管理端 */
+  .admin-head{
+    position:relative;padding:60px 18px 46px;color:#fff;
+    background:linear-gradient(165deg,#1C1917 0%,#2B2521 100%);
+    border-radius:0 0 24px 24px;
+  }
+  .role{
+    display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);
+    font-size:10px;color:rgba(255,255,255,.72);
+  }
+  .admin-head h2{font-size:19px;font-weight:750;margin:10px 0 3px;letter-spacing:.3px}
+  .admin-head p{font-size:11.5px;color:rgba(255,255,255,.42)}
+  .avatar{width:40px;height:40px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    font-size:18px;background:linear-gradient(140deg,#F8C78E,#E2542C)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:-32px 18px 0;position:relative;z-index:5}
+  .stat{background:#fff;border-radius:15px;padding:13px 12px;box-shadow:0 12px 26px -22px rgba(40,25,15,.9)}
+  .stat .l{font-size:10.5px;color:var(--ink3)}
+  .stat .v{font-size:19px;font-weight:780;margin-top:4px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+  .stat .v small{font-size:10px;font-weight:600;color:var(--ink3);margin-left:1px}
+
+  .order-card{background:#fff;border-radius:16px;padding:13px 14px;margin-bottom:10px}
+  .oc-top{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+  .oc-top .no{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .oc-top .sp{flex:1}
+  .oc-body{font-size:12.5px;color:var(--ink2);line-height:1.65}
+  .oc-body b{color:var(--ink);font-weight:700}
+  .oc-foot{display:flex;align-items:center;gap:7px;margin-top:11px;padding-top:11px;border-top:1px solid #F7F1EA}
+  .oc-foot .amt{font-size:15px;font-weight:780;color:var(--brand);font-variant-numeric:tabular-nums}
+  .oc-foot .sp{flex:1}
+  .mini{height:31px;padding:0 13px;border-radius:9px;font-size:11.5px;font-weight:700;border:none;cursor:pointer;font-family:var(--font);white-space:nowrap}
+  .mini-dark{background:var(--ink);color:#fff}
+  .mini-brand{background:linear-gradient(140deg,var(--brand2),var(--brand));color:#fff}
+  .mini-ghost{background:#F5F0EA;color:var(--ink2)}
+
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:0 18px}
+  .quick div{background:#fff;border-radius:14px;padding:13px 4px;text-align:center;
+    font-size:10.5px;color:var(--ink2);cursor:pointer;font-weight:550;box-shadow:0 1px 2px rgba(60,40,25,.05)}
+  .quick .ic{font-size:19px;display:block;margin-bottom:6px}
+
+  .row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;
+    margin-bottom:9px;border-radius:15px;box-shadow:0 1px 2px rgba(60,40,25,.05);cursor:pointer}
+  .thumb2{width:46px;height:46px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;font-size:20px}
+  .row .mid{flex:1;min-width:0}
+  .row .mid b{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:5px;letter-spacing:.2px}
+  .row .mid span{font-size:11px;color:var(--ink3);display:block;margin-top:3px;line-height:1.5}
+  .row .right{text-align:right;flex:0 0 auto}
+  .row .right .p{font-size:13.5px;font-weight:750;color:var(--brand);font-variant-numeric:tabular-nums}
+  .row .right .c{font-size:10.5px;color:var(--ink3);margin-top:2px}
+
+  .sw{width:38px;height:22px;border-radius:12px;background:#E2DAD1;position:relative;
+    cursor:pointer;transition:.2s;flex:0 0 auto;border:none}
+  .sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:17px;height:17px;
+    border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .sw.on{background:var(--ok)}
+  .sw.on::after{transform:translateX(16px)}
+
+  .field{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .field .lb{font-size:10.5px;color:var(--ink3);letter-spacing:.4px;margin-bottom:6px;display:block}
+  .field .val{font-size:13.5px;font-weight:650}
+  .field input{border:none;outline:none;font-size:13.5px;font-weight:650;width:100%;
+    font-family:var(--font);color:var(--ink);background:transparent}
+  .field-row{display:flex;gap:10px}
+  .field-row .field{flex:1}
+
+  .ing-edit{display:flex;align-items:center;gap:9px;padding:11px 12px;background:#fff;border-radius:13px;margin-bottom:8px}
+  .ing-edit .nm{flex:1;font-size:12.5px;font-weight:600}
+  .qty-in{width:62px;height:28px;border-radius:7px;background:#F7F2EC;border:1px solid #EFE6DC;
+    text-align:center;font-size:12px;font-family:var(--font);color:var(--ink);outline:none;
+    font-variant-numeric:tabular-nums}
+  .qty-in:focus{border-color:#F8C7B4;background:#fff}
+  .ing-edit .unit{font-size:10.5px;color:var(--ink3);width:14px}
+  .ing-edit .cost{font-size:11.5px;color:var(--ink3);width:46px;text-align:right;font-variant-numeric:tabular-nums}
+  .del{width:22px;height:22px;border-radius:50%;background:#F7F2EC;border:none;color:var(--ink3);
+    font-size:13px;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:2px}
+
+  .calc{background:linear-gradient(150deg,#221D19,#3A2C22);color:#fff;border-radius:17px;padding:17px;margin:0 18px}
+  .calc .lbl{font-size:10.5px;color:rgba(255,255,255,.45);letter-spacing:1px}
+  .calc .big{font-size:27px;font-weight:800;letter-spacing:-1px;margin:4px 0 13px;font-variant-numeric:tabular-nums}
+  .calc .split{display:flex;gap:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:10.5px;color:rgba(255,255,255,.5)}
+  .calc .split b{display:block;font-size:13.5px;color:#fff;margin-top:3px;font-weight:750;font-variant-numeric:tabular-nums}
+  .calc .split .pos{color:#7DDC9E}
+  .progress{height:5px;border-radius:3px;background:rgba(255,255,255,.13);margin-top:14px;overflow:hidden}
+  .progress i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#5EC98A,#7DDC9E)}
+
+  .role-badge{padding:2px 7px;border-radius:6px;font-size:9.5px;font-weight:750;white-space:nowrap}
+  .r-admin{background:var(--soft);color:var(--brand)}
+  .r-user{background:#F2EEE9;color:var(--ink3)}
+
+  .caption{width:390px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);
+    border-radius:16px;padding:13px 16px;font-size:11.5px;color:var(--ink2);
+    line-height:1.75;backdrop-filter:blur(10px);min-height:76px}
+  .caption b{color:var(--ink);font-weight:750;font-size:12.5px;display:block;margin-bottom:3px}
+
+  @media (max-width:1180px){
+    body{flex-direction:column;padding:16px}
+    .nav{width:100%;max-height:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;padding:12px}
+    .brand{width:100%;margin-bottom:6px}
+    .brand-sub,.nav-foot,.group-label{display:none}
+    .nav-item{font-size:11.5px;padding:6px 10px}
+    .phone{width:340px;height:736px}
+    .caption{width:340px}
+  }
+</style>
+</head>
+<body>
+
+<aside class="nav">
+  <div class="brand">
+    <div class="brand-mark">🍚</div>
+    <div>
+      <div class="brand-name">家宴 · HomeDish</div>
+      <div class="brand-sub">家庭点餐小程序 · 高保真原型 v1</div>
+    </div>
+  </div>
+  <div class="group-label">用户端 · 家人点餐</div>
+  <div id="navUser"></div>
+  <div class="group-label">管理端 · 超级管理员</div>
+  <div id="navAdmin"></div>
+  <div class="nav-foot">
+    可点击原型 · 用 <span class="kbd">←</span><span class="kbd">→</span> 切换页面<br>
+    共 11 个页面，数据为演示用
+  </div>
+</aside>
+
+<div class="stage">
+  <div class="phone">
+    <div class="island"></div>
+    <div class="screen" id="screen"></div>
+  </div>
+  <div class="caption" id="caption"></div>
+</div>
+
+<script>
+/* ===================== 演示数据 ===================== */
+const PRICE = {
+  '五花肉':0.042,'冰糖':0.02,'生抽':0.03,'生姜':0.02,'八角':0.10,'料酒':0.018,
+  '番茄':0.012,'鸡蛋':0.018,'食用油':0.02,'盐':0.004,'油麦菜':0.008,'大蒜':0.016,
+  '排骨':0.055,'香醋':0.02,'白糖':0.012,'鸡翅中':0.032,'可乐':0.008,'土豆':0.005,
+  '干辣椒':0.08,'大米':0.008,'紫菜':0.25,'香油':0.05,'小葱':0.02
+};
+
+const DISHES = [
+  {id:'d1',name:'红烧肉',cat:'招牌热菜',emoji:'🍖',grad:'linear-gradient(140deg,#F9C98F,#E2542C)',
+   price:38,sold:128,time:'35 分钟',
+   desc:'五花肉小火慢炖 90 分钟，冰糖收汁，肥而不腻、甜咸微稠。',
+   tags:[['hot','招牌'],['gray','微甜']],
+   ing:[['五花肉',300],['冰糖',20],['生抽',15],['生姜',10],['八角',2],['料酒',15]]},
+
+  {id:'d2',name:'糖醋排骨',cat:'招牌热菜',emoji:'🍗',grad:'linear-gradient(140deg,#F5B27A,#C93F1E)',
+   price:46,sold:96,time:'40 分钟',
+   desc:'排骨先炸后烧，酸甜口、亮汁收得紧，小孩子最爱。',
+   tags:[['hot','热卖'],['gray','酸甜']],
+   ing:[['排骨',400],['香醋',25],['白糖',30],['生姜',10],['料酒',15]]},
+
+  {id:'d3',name:'可乐鸡翅',cat:'招牌热菜',emoji:'🍗',grad:'linear-gradient(140deg,#D8A277,#8C4A26)',
+   price:32,sold:74,time:'25 分钟',
+   desc:'鸡翅中煎香后用可乐焖到浓稠，不用复杂调料也好吃。',
+   tags:[['gray','下饭']],
+   ing:[['鸡翅中',300],['可乐',330],['生抽',15],['生姜',8]]},
+
+  {id:'d4',name:'番茄炒蛋',cat:'家常小炒',emoji:'🍅',grad:'linear-gradient(140deg,#FFD08A,#EE6B3B)',
+   price:18,sold:210,time:'12 分钟',
+   desc:'番茄出沙、蛋块嫩滑，一点糖提鲜，汤汁拌饭一绝。',
+   tags:[['ok','快手'],['gray','孩子爱']],
+   ing:[['番茄',250],['鸡蛋',150],['食用油',15],['白糖',5],['盐',3],['小葱',5]]},
+
+  {id:'d5',name:'酸辣土豆丝',cat:'家常小炒',emoji:'🥔',grad:'linear-gradient(140deg,#F7E2A8,#D9A93C)',
+   price:14,sold:163,time:'10 分钟',
+   desc:'土豆丝手切更脆，白醋激香，干辣椒炝锅。',
+   tags:[['ok','快手']],
+   ing:[['土豆',300],['干辣椒',3],['香醋',15],['食用油',12],['盐',3]]},
+
+  {id:'d6',name:'蒜蓉油麦菜',cat:'家常小炒',emoji:'🥬',grad:'linear-gradient(140deg,#BFE3A0,#5E9E4A)',
+   price:15,sold:141,time:'8 分钟',
+   desc:'大火快炒，蒜香浓，脆嫩不出水。',
+   tags:[['ok','快手'],['gray','清淡']],
+   ing:[['油麦菜',300],['大蒜',15],['食用油',12],['盐',3]]},
+
+  {id:'d7',name:'紫菜蛋花汤',cat:'汤羹',emoji:'🥣',grad:'linear-gradient(140deg,#CFE6E4,#4E8A86)',
+   price:10,sold:88,time:'8 分钟',
+   desc:'一碗清口的汤，出锅前点几滴香油。',
+   tags:[['gray','清淡']],
+   ing:[['紫菜',5],['鸡蛋',50],['香油',3],['盐',2],['小葱',5]]},
+
+  {id:'d8',name:'白米饭',cat:'主食',emoji:'🍚',grad:'linear-gradient(140deg,#F4F0E5,#CFC5B0)',
+   price:2,sold:420,time:'—',
+   desc:'东北五常米，软硬适中，按碗计价。',
+   tags:[['gray','主食']],
+   ing:[['大米',150]]}
+];
+
+const CATS = ['全部','招牌热菜','家常小炒','汤羹','主食'];
+
+const ORDERS = [
+  {no:'#A1025',who:'妈妈',people:4,items:'糖醋排骨 ×1、酸辣土豆丝 ×1、紫菜蛋花汤 ×1、白米饭 ×4',amt:78,status:'待接单',time:'18:24'},
+  {no:'#A1026',who:'小姨',people:2,items:'可乐鸡翅 ×1、蒜蓉油麦菜 ×1、白米饭 ×2',amt:51,status:'待接单',time:'18:20'},
+  {no:'#A1027',who:'老爸',people:3,items:'红烧肉 ×1、番茄炒蛋 ×1、白米饭 ×3',amt:62,status:'制作中',time:'18:12'}
+];
+
+const INGREDIENTS = [
+  {n:'五花肉',cat:'肉类',unit:'g',p:0.042,stock:'充足',emoji:'🥩'},
+  {n:'排骨',cat:'肉类',unit:'g',p:0.055,stock:'充足',emoji:'🍖'},
+  {n:'鸡翅中',cat:'肉类',unit:'g',p:0.032,stock:'偏少',emoji:'🍗'},
+  {n:'鸡蛋',cat:'蛋奶',unit:'g',p:0.018,stock:'充足',emoji:'🥚'},
+  {n:'番茄',cat:'蔬菜',unit:'g',p:0.012,stock:'充足',emoji:'🍅'},
+  {n:'土豆',cat:'蔬菜',unit:'g',p:0.005,stock:'充足',emoji:'🥔'},
+  {n:'油麦菜',cat:'蔬菜',unit:'g',p:0.008,stock:'需采购',emoji:'🥬'},
+  {n:'生姜',cat:'蔬菜',unit:'g',p:0.02,stock:'充足',emoji:'🫚'},
+  {n:'大蒜',cat:'蔬菜',unit:'g',p:0.016,stock:'充足',emoji:'🧄'},
+  {n:'小葱',cat:'蔬菜',unit:'g',p:0.02,stock:'充足',emoji:'🌿'},
+  {n:'紫菜',cat:'干货',unit:'g',p:0.25,stock:'充足',emoji:'🌊'},
+  {n:'干辣椒',cat:'干货',unit:'g',p:0.08,stock:'充足',emoji:'🌶️'},
+  {n:'大米',cat:'主食',unit:'g',p:0.008,stock:'充足',emoji:'🍚'},
+  {n:'生抽',cat:'调味',unit:'ml',p:0.03,stock:'充足',emoji:'🧴'},
+  {n:'老抽',cat:'调味',unit:'ml',p:0.028,stock:'充足',emoji:'🧴'},
+  {n:'香醋',cat:'调味',unit:'ml',p:0.02,stock:'充足',emoji:'🧴'},
+  {n:'料酒',cat:'调味',unit:'ml',p:0.018,stock:'充足',emoji:'🧴'},
+  {n:'食用油',cat:'调味',unit:'ml',p:0.02,stock:'充足',emoji:'🫒'},
+  {n:'香油',cat:'调味',unit:'ml',p:0.05,stock:'充足',emoji:'🫗'},
+  {n:'白糖',cat:'调味',unit:'g',p:0.012,stock:'充足',emoji:'🍬'},
+  {n:'冰糖',cat:'调味',unit:'g',p:0.02,stock:'充足',emoji:'🍬'},
+  {n:'盐',cat:'调味',unit:'g',p:0.004,stock:'充足',emoji:'🧂'}
+];
+
+const MEMBERS = [
+  {n:'老爸',role:'超级管理员',phone:'138****6688',orders:42,emoji:'👨'},
+  {n:'妈妈',role:'普通用户',phone:'139****2233',orders:37,emoji:'👩'},
+  {n:'小姨',role:'普通用户',phone:'137****9911',orders:12,emoji:'🧑'},
+  {n:'弟弟',role:'普通用户',phone:'135****4455',orders:8,emoji:'🧒'}
+];
+
+/* ===================== 工具 ===================== */
+const cost = d => d.ing.reduce((s,[n,q]) => s + (PRICE[n]||0)*q, 0);
+const money = v => '¥' + v.toFixed(1);
+
+/* ===================== 组件 ===================== */
+function statusbar(light, abs){
+  return `<div class="statusbar ${abs?'abs':''} ${light?'light':''}">
+    <span>17:50</span>
+    <span class="sb-right">
+      <span class="bars"><i></i><i></i><i></i><i></i></span>
+      <svg width="14" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.4a10 10 0 0 1 14 0"/><path d="M4.2 7.4a6 6 0 0 1 7.6 0"/><circle cx="8" cy="10" r=".95" fill="currentColor" stroke="none"/></svg>
+      <span class="sb-bat"></span>
+    </span>
+  </div>`;
+}
+
+function tabbar(cur){
+  const it = [
+    ['home','菜单','M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z'],
+    ['orders','订单','M6 3h12v18l-6-3-6 3z'],
+    ['me','我的','M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 3.6-6 8-6s8 2 8 6']
+  ];
+  return `<div class="tabbar">${it.map(([k,l,p])=>`
+    <div class="tab ${cur===k?'on':''}" onclick="go('${k==='me'?'orders':k}')">
+      <svg viewBox="0 0 24 24"><path d="${p}"/></svg>${l}
+    </div>`).join('')}</div>`;
+}
+
+function admtab(cur){
+  const it = [
+    ['dash','工作台','M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-4H4z','dash'],
+    ['aorders','订单','M6 3h12v18l-6-3-6 3z','orders'],
+    ['amenu','菜单','M4 5h16M4 12h16M4 19h10','menu'],
+    ['aing','食材','M12 3c3 0 5 2 5 5 0 4-5 13-5 13S7 12 7 8c0-3 2-5 5-5','ing'],
+    ['amembers','成员','M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2 21c0-3.5 3-5.5 7-5.5s7 2 7 5.5M17 8a3 3 0 1 1 0 6','me']
+  ];
+  return `<div class="tabbar">${it.map(([k,l,p,c])=>`
+    <div class="tab ${cur===c?'on':''}" onclick="go('${k}')">
+      <svg viewBox="0 0 24 24"><path d="${p}"/></svg>${l}
+    </div>`).join('')}</div>`;
+}
+
+/* ===================== 页面 ===================== */
+const S = {};
+
+/* ---------- 用户端 1：菜单首页 ---------- */
+S.home = {
+  name:'菜单首页', icon:'🍽', group:'user',
+  caption:'<b>① 点餐首页</b>上方是今晚的用餐场景，按分类横向筛选；每道菜显示售价、已点次数、预计出餐时间。底部常驻购物车条实时显示件数与金额。',
+  html:() => `
+  <div class="body">
+    <div class="hero">
+      ${statusbar(true, true)}
+      <div class="hi">今晚 18:30 · 家中餐桌 · 3 人</div>
+      <div class="big">想吃点什么？</div>
+      <div class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        搜菜名 / 食材，例如「番茄」
+      </div>
+    </div>
+    <div class="chips">
+      ${CATS.map((c,i)=>`<div class="chip ${i===0?'on':''}">${c}</div>`).join('')}
+    </div>
+    <div class="sec" style="padding-top:10px">
+      ${DISHES.map(d=>`
+        <div class="dish" onclick="go('dish')">
+          <div class="thumb" style="background:${d.grad}">${d.emoji}</div>
+          <div class="dish-info">
+            <h4>${d.name}${d.tags.map(t=>`<span class="tag tag-${t[0]}">${t[1]}</span>`).join('')}</h4>
+            <p>${d.desc}</p>
+            <div class="dish-foot">
+              <div><span class="price"><small>¥</small>${d.price}</span>
+              <span class="price-unit">已点 ${d.sold}</span></div>
+              <div style="flex:1"></div>
+              <div class="add" onclick="event.stopPropagation();bump()">+</div>
+            </div>
+          </div>
+        </div>`).join('')}
+      <div style="height:118px"></div>
+    </div>
+  </div>
+  <div class="cartbar" onclick="go('cart')">
+    <div class="cart-ico">🧺<span class="badge" id="cNum">2</span></div>
+    <div class="cart-txt"><b id="cAmt">¥56</b><span>已选 2 道菜 · 含米饭 2 碗</span></div>
+    <button class="cart-go">去结算</button>
+  </div>
+  ${tabbar('home')}`,
+};
+
+/* ---------- 用户端 2：菜品详情 ---------- */
+S.dish = {
+  name:'菜品详情', icon:'📄', group:'user',
+  caption:'<b>② 菜品详情 · 食材透视</b>这是你要求的「材料列表」：每道菜列出全部用料与克数，底部给出这份菜的食材成本合计。口味偏好可选少油／少盐／不要葱。',
+  html:() => {
+    const d = DISHES[0], total = cost(d);
+    return `
+  <div class="body">
+    <div class="detail-hero" style="background:${d.grad}">
+      ${statusbar(true, true)}
+      <div class="glow"></div>
+      <span class="emo">${d.emoji}</span>
+    </div>
+    <div class="sheet">
+      <div class="d-title">
+        <div style="flex:1">
+          <h2>${d.name}</h2>
+          <div class="sub">${d.cat} · 预计 ${d.time} · 今日已点 ${d.sold}</div>
+        </div>
+      </div>
+      <div style="padding:10px 18px 0;display:flex;gap:6px">
+        ${d.tags.map(t=>`<span class="tag tag-${t[0]}" style="padding:3px 8px;font-size:10px">${t[1]}</span>`).join('')}
+      </div>
+      <div class="d-desc">${d.desc}</div>
+
+      <div class="sec-head"><h3>食材清单</h3><span>1 份用量 · ${d.ing.length} 种材料</span></div>
+      <div class="material">
+        ${d.ing.map(([n,q])=>`
+          <div class="mat-row">
+            <span class="dot"></span>
+            <span class="nm">${n}</span>
+            <span class="qty">${q} g</span>
+            <span class="cost">${money(PRICE[n]*q)}</span>
+          </div>`).join('')}
+        <div class="mat-total"><span>食材成本合计（内部参考）</span><b>${money(total)}</b></div>
+      </div>
+
+      <div class="sec-head"><h3>口味偏好</h3><span>可不选</span></div>
+      <div class="opt-row">
+        <div class="opt on">正常</div><div class="opt">少油</div><div class="opt">少盐</div>
+        <div class="opt">多辣</div><div class="opt">不要葱</div>
+      </div>
+      <div style="height:20px"></div>
+    </div>
+  </div>
+  <button class="back fback" onclick="go('home')">‹</button>
+  <div class="bottombar">
+    <div class="stepper"><button>−</button><span>1</span><button>+</button></div>
+    <button class="btn btn-brand" style="flex:1" onclick="go('cart')">加入购物车 · ¥${d.price}</button>
+  </div>`;
+  }
+};
+
+/* ---------- 用户端 3：购物车 ---------- */
+S.cart = {
+  name:'购物车 / 结算', icon:'🧺', group:'user',
+  caption:'<b>③ 购物车与下单</b>调份数、写整单备注（「饭硬一点」），显示合计与预计出餐时间。提交后跳到进度页。',
+  html:() => {
+    const items = [
+      {d:DISHES[0], q:1, note:''},
+      {d:DISHES[3], q:1, note:''},
+      {d:DISHES[7], q:2, note:'饭硬一点'}
+    ];
+    const sum = items.reduce((s,i)=>s+i.d.price*i.q, 0);
+    return `
+  ${statusbar()}
+  <div class="topbar">
+    <button class="back" style="background:#F2EDE7" onclick="go('home')">‹</button>
+    <div class="t">购物车</div><div class="sp"></div>
+    <span style="font-size:11.5px;color:var(--ink3)">清空</span>
+  </div>
+  <div class="body">
+    <div style="margin:0 18px 12px;background:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center">
+      <div style="flex:1">
+        <div style="font-size:12.5px;font-weight:700">用餐人数</div>
+        <div style="font-size:10.5px;color:var(--ink3);margin-top:2px">按人数配米饭更省事</div>
+      </div>
+      <div class="stepper"><button>−</button><span>3</span><button>+</button></div>
+    </div>
+
+    <div class="sec">
+      ${items.map(i=>`
+        <div class="row" style="cursor:default">
+          <div class="thumb2" style="background:${i.d.grad}">${i.d.emoji}</div>
+          <div class="mid">
+            <b>${i.d.name}</b>
+            <span>${i.note ? '备注：'+i.note : '正常口味'}</span>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:13px;font-weight:750">¥${i.d.price*i.q}</div>
+            <div class="stepper" style="margin-top:6px;height:26px;transform:scale(.86);transform-origin:right center">
+              <button>−</button><span>${i.q}</span><button>+</button>
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>
+
+    <div class="sec" style="margin-top:6px">
+      <div class="field">
+        <span class="lb">整单备注</span>
+        <div class="val" style="color:var(--ink3);font-weight:500;font-size:12.5px">比如：红烧肉少放糖、19:00 再上桌…</div>
+      </div>
+    </div>
+
+    <div class="sec" style="padding-bottom:14px">
+      <div style="background:#fff;border-radius:14px;padding:13px 14px;font-size:12.5px">
+        <div style="display:flex;justify-content:space-between;color:var(--ink2);margin-bottom:7px"><span>菜品小计</span><span>¥${sum}</span></div>
+        <div style="display:flex;justify-content:space-between;color:var(--ink2);margin-bottom:7px"><span>白米饭 ×2</span><span>¥4</span></div>
+        <div style="display:flex;justify-content:space-between;color:var(--ink2)"><span>预计出餐</span><span>约 25 分钟</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottombar">
+    <div style="flex:1">
+      <div style="font-size:10.5px;color:var(--ink3)">合计</div>
+      <div style="font-size:20px;font-weight:800;color:var(--brand);letter-spacing:-.5px">¥${sum+4}</div>
+    </div>
+    <button class="btn btn-brand" style="padding:0 28px" onclick="go('status')">提交订单</button>
+  </div>`;
+  }
+};
+
+/* ---------- 用户端 4：订单进度 ---------- */
+S.status = {
+  name:'订单进度', icon:'⏱', group:'user',
+  caption:'<b>④ 出餐进度</b>模拟饭店「已下单 → 已接单 → 制作中 → 已上桌」时间轴，家人不用反复问「好了没」。可催单、可加菜。',
+  html:() => `
+  ${statusbar()}
+  <div class="topbar">
+    <button class="back" style="background:#F2EDE7" onclick="go('home')">‹</button>
+    <div><div class="t">订单 #A1028</div><div class="s">今天 18:26 提交 · 3 人用餐</div></div>
+  </div>
+  <div class="body">
+    <div style="margin:0 18px 12px;background:linear-gradient(150deg,#221D19,#3A2C22);border-radius:18px;padding:18px;color:#fff">
+      <div style="font-size:10.5px;color:rgba(255,255,255,.45);letter-spacing:1px">当前状态</div>
+      <div style="font-size:20px;font-weight:780;margin:5px 0 2px">正在制作中 🔥</div>
+      <div style="font-size:11.5px;color:rgba(255,255,255,.5)">预计 18:52 上桌 · 老爸掌勺</div>
+      <div class="progress" style="margin-top:15px"><i style="width:62%"></i></div>
+    </div>
+
+    <div class="tl" style="margin-bottom:12px">
+      <div class="tl-item done"><div class="tl-dot">✓</div>
+        <div class="tl-txt"><b>已下单</b><span>18:26 · 3 人用餐 · 合计 ¥62</span></div></div>
+      <div class="tl-item done"><div class="tl-dot">✓</div>
+        <div class="tl-txt"><b>已接单</b><span>18:27 · 老爸接单，开始备料</span></div></div>
+      <div class="tl-item now"><div class="tl-dot">●</div>
+        <div class="tl-txt"><b>制作中</b><span>18:31 · 红烧肉炖煮中，番茄炒蛋等待下锅</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-txt"><b>已上桌</b><span>等待完成</span></div></div>
+    </div>
+
+    <div class="sec">
+      <div style="background:#fff;border-radius:16px;padding:14px">
+        <div style="font-size:12.5px;font-weight:750;margin-bottom:9px">本单菜品</div>
+        <div style="font-size:12px;color:var(--ink2);line-height:2">
+          红烧肉 <span style="color:var(--ink3)">×1</span> · 少放糖<br>
+          番茄炒蛋 <span style="color:var(--ink3)">×1</span><br>
+          白米饭 <span style="color:var(--ink3)">×2</span> · 饭硬一点
+        </div>
+      </div>
+    </div>
+    <div style="height:18px"></div>
+  </div>
+  <div class="bottombar">
+    <button class="btn btn-ghost" style="flex:1">催一下</button>
+    <button class="btn btn-brand" style="flex:1" onclick="go('home')">再加两道菜</button>
+  </div>`,
+
+};
+
+/* ---------- 用户端 5：我的订单 ---------- */
+S.orders = {
+  name:'我的订单', icon:'📋', group:'user',
+  caption:'<b>⑤ 我的订单</b>时间倒序的历史单，可「再来一单」快速复刻上次组合，也能给菜品打分。',
+  html:() => `
+  ${statusbar()}
+  <div class="topbar">
+    <div><div class="t">我的订单</div><div class="s">共 12 单 · 累计 ¥486</div></div>
+  </div>
+  <div class="chips" style="padding-top:0">
+    <div class="chip on">全部</div><div class="chip">进行中</div><div class="chip">已完成</div>
+  </div>
+  <div class="body sec" style="padding-top:12px">
+    <div class="order-card">
+      <div class="oc-top"><span class="no">#A1028 · 今天 18:26</span><span class="sp"></span>
+        <span class="tag tag-hot">制作中</span></div>
+      <div class="oc-body">红烧肉 ×1、番茄炒蛋 ×1、白米饭 ×2</div>
+      <div class="oc-foot"><span class="amt">¥60</span><span class="sp"></span>
+        <button class="mini mini-dark" onclick="go('status')">查看进度</button></div>
+    </div>
+    ${[
+      {no:'#A1019 · 昨天 19:02',amt:51,txt:'可乐鸡翅 ×1、蒜蓉油麦菜 ×1、白米饭 ×2'},
+      {no:'#A1014 · 10月26日',amt:78,txt:'糖醋排骨 ×1、酸辣土豆丝 ×1、紫菜蛋花汤 ×1、白米饭 ×4'},
+      {no:'#A1008 · 10月24日',amt:32,txt:'酸辣土豆丝 ×1、白米饭 ×2'}
+    ].map(o=>`
+      <div class="order-card">
+        <div class="oc-top"><span class="no">${o.no}</span><span class="sp"></span>
+          <span class="tag tag-ok">已完成</span></div>
+        <div class="oc-body">${o.txt}</div>
+        <div class="oc-foot"><span class="amt">¥${o.amt}</span><span class="sp"></span>
+          <button class="mini mini-ghost">评价</button>
+          <button class="mini mini-dark">再来一单</button></div>
+      </div>`).join('')}
+    <div style="height:16px"></div>
+  </div>
+  ${tabbar('orders')}`,
+};
+
+/* ---------- 管理端 1：工作台 ---------- */
+S.dash = {
+  name:'管理台首页', icon:'📊', group:'admin',
+  caption:'<b>⑥ 管理台首页</b>仅超级管理员可见。今日营收/订单数/待接单三个数字 + 待处理订单直接操作。深色头部用来区分「我在管理端」。',
+  html:() => `
+  <div class="body">
+    <div class="admin-head">
+      ${statusbar(true, true)}
+      <div style="display:flex;align-items:center">
+        <div style="flex:1">
+          <span class="role">● 超级管理员</span>
+          <h2>老爸，晚上好</h2>
+          <p>10月29日 星期四 · 今日菜单 8 道</p>
+        </div>
+        <div class="avatar">👨</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="l">今日营收</div><div class="v">¥486</div></div>
+      <div class="stat"><div class="l">订单数</div><div class="v">12<small>单</small></div></div>
+      <div class="stat"><div class="l">待接单</div><div class="v" style="color:var(--brand)">2<small>单</small></div></div>
+    </div>
+
+    <div class="sec-head"><h3>待处理订单</h3><span>2 单等待接单</span></div>
+    <div class="sec">
+      ${ORDERS.filter(o=>o.status==='待接单').map(o=>`
+        <div class="order-card">
+          <div class="oc-top">
+            <span class="no">${o.no}</span>
+            <span class="tag tag-gray">${o.who} · ${o.people}人</span>
+            <span class="sp"></span><span class="no">${o.time}</span>
+          </div>
+          <div class="oc-body">${o.items}</div>
+          <div class="oc-foot"><span class="amt">¥${o.amt}</span><span class="sp"></span>
+            <button class="mini mini-ghost">拒单</button>
+            <button class="mini mini-brand">接单</button></div>
+        </div>`).join('')}
+    </div>
+
+    <div class="sec-head"><h3>快捷管理</h3><span></span></div>
+    <div class="quick">
+      <div onclick="go('amenu')"><span class="ic">📖</span>菜单管理</div>
+      <div onclick="go('aing')"><span class="ic">🥕</span>食材库</div>
+      <div onclick="go('amembers')"><span class="ic">👥</span>成员</div>
+      <div onclick="go('aorders')"><span class="ic">🧾</span>全部订单</div>
+    </div>
+    <div style="height:22px"></div>
+  </div>
+  ${admtab('dash')}`,
+};
+
+/* ---------- 管理端 2：订单管理 ---------- */
+S.aorders = {
+  name:'订单管理', icon:'🧾', group:'admin',
+  caption:'<b>⑦ 订单管理</b>按状态分栏：待接单 / 制作中 / 已完成。可接单、拒单（附理由）、标记已上桌，就是后厨的操作台。',
+  html:() => `
+  ${statusbar()}
+  <div class="topbar">
+    <div><div class="t">订单管理</div><div class="s">今日 12 单 · 进行中 3 单</div></div>
+  </div>
+  <div class="chips" style="padding-top:0">
+    <div class="chip on">待接单 2</div><div class="chip">制作中 1</div><div class="chip">已完成 9</div>
+  </div>
+  <div class="body sec" style="padding-top:12px">
+    ${ORDERS.filter(o=>o.status==='待接单').map(o=>`
+      <div class="order-card">
+        <div class="oc-top">
+          <span class="no" style="font-weight:700;color:var(--ink);font-size:12px">${o.no}</span>
+          <span class="tag tag-warn">待接单</span>
+          <span class="sp"></span><span class="no">${o.time}</span>
+        </div>
+        <div class="oc-body"><b>${o.who}</b> · ${o.people} 人用餐<br>${o.items}</div>
+        <div class="oc-foot"><span class="amt">¥${o.amt}</span><span class="sp"></span>
+          <button class="mini mini-ghost">拒单</button>
+          <button class="mini mini-brand">接单并开始做</button></div>
+      </div>`).join('')}
+    <div style="font-size:10.5px;color:var(--ink3);margin:14px 2px 9px;letter-spacing:1px">制作中</div>
+    <div class="order-card">
+      <div class="oc-top">
+        <span class="no" style="font-weight:700;color:var(--ink);font-size:12px">#A1027</span>
+        <span class="tag tag-hot">制作中</span>
+        <span class="sp"></span><span class="no">18:12</span>
+      </div>
+      <div class="oc-body"><b>老爸</b> · 3 人用餐<br>红烧肉 ×1、番茄炒蛋 ×1、白米饭 ×3</div>
+      <div class="oc-foot"><span class="amt">¥62</span><span class="sp"></span>
+        <button class="mini mini-dark">标记已上桌</button></div>
+    </div>
+    <div style="height:16px"></div>
+  </div>
+  ${admtab('orders')}`,
+};
+
+/* ---------- 管理端 3：菜单管理 ---------- */
+S.amenu = {
+  name:'菜单管理', icon:'📖', group:'admin',
+  caption:'<b>⑧ 菜单管理</b>「上传菜单」的入口。每道菜直接显示售价 / 食材成本 / 毛利率，右侧开关控制是否对家人可见（售罄即下架）。',
+  html:() => `
+  ${statusbar()}
+  <div class="topbar">
+    <div><div class="t">菜单管理</div><div class="s">8 道菜 · 7 道上架</div></div>
+    <div class="sp"></div>
+    <button class="mini mini-brand" style="height:30px" onclick="go('adish')">＋ 新增</button>
+  </div>
+  <div class="body">
+    <div class="sec">
+      <div style="background:#fff;border-radius:12px;padding:9px 13px;font-size:12.5px;color:var(--ink3);display:flex;align-items:center;gap:7px">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        搜索菜品
+      </div>
+    </div>
+    <div class="chips" style="padding-top:10px">
+      <div class="chip on">全部</div><div class="chip">招牌热菜</div><div class="chip">家常小炒</div>
+      <div class="chip">汤羹</div><div class="chip">主食</div>
+    </div>
+    <div class="sec" style="padding-top:12px">
+      ${DISHES.map((d,i)=>{
+        const c = cost(d), rate = Math.round((d.price-c)/d.price*100);
+        return `<div class="row" onclick="go('adish')">
+          <div class="thumb2" style="background:${d.grad}">${d.emoji}</div>
+          <div class="mid">
+            <b>${d.name}</b>
+            <span>售价 ¥${d.price} · 成本 ${money(c)} · 毛利 ${rate}%</span>
+          </div>
+          <button class="sw ${i===7?'':'on'}" onclick="event.stopPropagation();this.classList.toggle('on')"></button>
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="height:16px"></div>
+  </div>
+  ${admtab('menu')}`,
+};
+
+/* ---------- 管理端 4：菜品编辑 ---------- */
+S.adish = {
+  name:'菜品编辑（配方）', icon:'✏️', group:'admin',
+  caption:'<b>⑨ 菜品编辑 · 配方录入</b>核心页面。填菜名/分类/售价，再逐条添加食材与用量，系统按食材单价<b>实时算出成本、毛利、毛利率</b>——改一个数字，下面成本卡立刻变。',
+  html:() => {
+    const d = DISHES[0], total = cost(d), rate = Math.round((d.price-total)/d.price*100);
+    return `
+  ${statusbar()}
+  <div class="topbar">
+    <button class="back" style="background:#F2EDE7" onclick="go('amenu')">‹</button>
+    <div><div class="t">编辑菜品</div><div class="s">红烧肉</div></div>
+    <div class="sp"></div>
+    <span style="font-size:12.5px;font-weight:750;color:var(--brand)" onclick="go('amenu')">保存</span>
+  </div>
+  <div class="body">
+    <div class="sec">
+      <div class="field"><span class="lb">菜品名称</span><input value="红烧肉"></div>
+      <div class="field-row">
+        <div class="field"><span class="lb">分类</span><div class="val">招牌热菜 ›</div></div>
+        <div class="field"><span class="lb">售价</span><div class="val" style="color:var(--brand)">¥38</div></div>
+      </div>
+      <div class="field"><span class="lb">菜品描述</span>
+        <div class="val" style="font-weight:500;color:var(--ink2);font-size:12.5px;line-height:1.6">五花肉小火慢炖 90 分钟，冰糖收汁，肥而不腻。</div>
+      </div>
+      <div class="field" style="display:flex;align-items:center;margin-bottom:0">
+        <div style="flex:1"><span class="lb" style="margin:0">对家人可见（上架）</span></div>
+        <button class="sw on"></button>
+      </div>
+    </div>
+
+    <div class="sec-head"><h3>食材配方</h3><span>${d.ing.length} 种材料</span></div>
+    <div class="sec">
+      ${d.ing.map(([n,q])=>`
+        <div class="ing-edit">
+          <span class="nm">${n}</span>
+          <input class="qty-in" value="${q}">
+          <span class="unit">g</span>
+          <span class="cost">${money(PRICE[n]*q)}</span>
+          <button class="del">×</button>
+        </div>`).join('')}
+      <button class="btn btn-ghost" style="height:42px;font-size:12.5px;width:100%;margin-top:2px">＋ 从食材库添加</button>
+    </div>
+
+    <div style="height:18px"></div>
+    <div class="calc">
+      <div class="lbl">食材成本合计</div>
+      <div class="big">${money(total)}</div>
+      <div class="split">
+        <div>售价<b>¥${d.price}</b></div>
+        <div>单份毛利<b class="pos">${money(d.price-total)}</b></div>
+        <div>毛利率<b class="pos">${rate}%</b></div>
+      </div>
+      <div class="progress"><i style="width:${rate}%"></i></div>
+    </div>
+    <div style="height:22px"></div>
+  </div>`;
+  }
+};
+
+/* ---------- 管理端 5：食材库 ---------- */
+S.aing = {
+  name:'食材库', icon:'🥕', group:'admin',
+  caption:'<b>⑩ 食材库</b>所有材料的统一价目表：单价、单位、库存状态。菜品成本全部由这里算，改一次单价，全部菜品毛利自动重算。',
+  html:() => `
+  ${statusbar()}
+  <div class="topbar">
+    <div><div class="t">食材库</div><div class="s">22 种材料 · 2 种需补货</div></div>
+    <div class="sp"></div>
+    <button class="mini mini-brand" style="height:30px">＋ 新增</button>
+  </div>
+  <div class="body">
+    <div class="sec">
+      <div style="background:#fff;border-radius:12px;padding:9px 13px;font-size:12.5px;color:var(--ink3);display:flex;align-items:center;gap:7px">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        搜索食材
+      </div>
+    </div>
+    <div class="chips" style="padding-top:10px">
+      <div class="chip on">全部</div><div class="chip">肉类</div><div class="chip">蔬菜</div>
+      <div class="chip">蛋奶</div><div class="chip">调味</div><div class="chip">干货</div>
+    </div>
+    <div class="sec" style="padding-top:12px">
+      ${INGREDIENTS.map(g=>`
+        <div class="row">
+          <div class="thumb2" style="background:#F7F2EC">${g.emoji}</div>
+          <div class="mid">
+            <b>${g.n}</b>
+            <span>${g.cat} · 按 ${g.unit} 计价${g.stock!=='充足'
+              ? `<span class="tag tag-${g.stock==='需采购'?'hot':'warn'}" style="margin-left:4px">${g.stock}</span>` : ''}</span>
+          </div>
+          <div class="right"><div class="p">¥${g.p.toFixed(3)}</div><div class="c">/ ${g.unit}</div></div>
+        </div>`).join('')}
+    </div>
+    <div style="height:16px"></div>
+  </div>
+  ${admtab('ing')}`,
+};
+
+/* ---------- 管理端 6：成员 ---------- */
+S.amembers = {
+  name:'成员与权限', icon:'👥', group:'admin',
+  caption:'<b>⑪ 成员与权限</b>家里谁能用、谁能改菜单。超级管理员可邀请成员、切换角色、查看每人点单次数。',
+  html:() => `
+  ${statusbar()}
+  <div class="topbar">
+    <div><div class="t">成员与权限</div><div class="s">4 位家人 · 1 位管理员</div></div>
+    <div class="sp"></div>
+    <button class="mini mini-dark" style="height:30px">邀请</button>
+  </div>
+  <div class="body sec" style="padding-top:6px">
+    ${MEMBERS.map(m=>`
+      <div class="row">
+        <div class="thumb2" style="background:#F7F2EC;font-size:22px">${m.emoji}</div>
+        <div class="mid">
+          <b>${m.n}<span class="role-badge ${m.role==='超级管理员'?'r-admin':'r-user'}">${m.role}</span></b>
+          <span>${m.phone} · 已点 ${m.orders} 单</span>
+        </div>
+        <div class="right"><span style="color:var(--ink3);font-size:18px">›</span></div>
+      </div>`).join('')}
+
+    <div style="font-size:14px;font-weight:750;margin:16px 2px 10px">权限说明</div>
+    <div style="background:#fff;border-radius:16px;padding:14px 16px;font-size:11.5px;color:var(--ink2);line-height:1.8">
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <span class="role-badge r-admin">管理员</span>
+        <span style="flex:1">增删菜品、编辑配方与价格、管理食材库、接单／拒单、管理成员</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-start;margin-top:10px">
+        <span class="role-badge r-user">普通用户</span>
+        <span style="flex:1">浏览菜单、点餐下单、查看自己订单、催单、评价</span>
+      </div>
+    </div>
+    <div style="height:16px"></div>
+  </div>
+  ${admtab('me')}`,
+};
+
+/* ===================== 路由 ===================== */
+const order = Object.keys(S);
+let cur = 'home';
+
+function go(key){
+  if(!S[key]) return;
+  cur = key;
+  document.getElementById('screen').innerHTML = S[key].html();
+  document.getElementById('caption').innerHTML = S[key].caption;
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('on', el.dataset.k === key));
+}
+
+function bump(){
+  const n = document.getElementById('cNum');
+  if(n) n.textContent = parseInt(n.textContent) + 1;
+}
+
+/* 左侧导航 */
+const navUser = document.getElementById('navUser');
+const navAdmin = document.getElementById('navAdmin');
+order.forEach(k=>{
+  const v = S[k];
+  const el = document.createElement('div');
+  el.className = 'nav-item';
+  el.dataset.k = k;
+  el.innerHTML = `<i>${v.icon}</i>${v.name}`;
+  el.onclick = ()=>go(k);
+  (v.group === 'user' ? navUser : navAdmin).appendChild(el);
+});
+
+/* 键盘切换 */
+document.addEventListener('keydown', e=>{
+  if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  e.preventDefault();
+  let i = order.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : -1);
+  i = (i + order.length) % order.length;
+  go(order[i]);
+});
+
+go('home');
+</script>
+</body>
+</html>

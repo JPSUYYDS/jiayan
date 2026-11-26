@@ -1,0 +1,13 @@
+.note-line {
+  margin-top: 14rpx;
+  font-size: 23rpx;
+  color: #6B6259;
+  background: #FBF7F3;
+  border-radius: 14rpx;
+  padding: 14rpx 18rpx;
+}
+
+.done-tip {
+  font-size: 22rpx;
+  color: #A79C90;
+}

@@ -1,0 +1,68 @@
+<view class="page">
+  <view class="state" wx:if="{{loading}}">
+    <text class="ico">⏳</text>
+    加载中…
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <text class="ico">😵</text>
+    {{error}}
+  </view>
+
+  <block wx:else>
+    <!-- 家庭口令卡片 -->
+    <view class="invite-card" wx:if="{{isAdmin && inviteCode}}">
+      <view class="invite-label">「{{familyName}}」的家庭口令</view>
+      <view class="invite-code" bindtap="onCopyInvite">{{inviteCode}} <text class="invite-copy">点击复制</text></view>
+      <view class="invite-ops" wx:if="{{isAdmin}}">
+        <view class="mini-btn" bindtap="onRegenInvite">🔄 重置家庭口令</view>
+      </view>
+      <view class="invite-tip">家人在「我的家庭」页输入家庭口令即可加入</view>
+    </view>
+
+    <view class="list-head">共 {{members.length}} 位家人</view>
+    <view class="row" wx:for="{{members}}" wx:key="id">
+      <image wx:if="{{item.avatar}}" class="m-avatar m-avatar-img" src="{{item.avatar}}" mode="aspectFill" />
+      <view wx:else class="m-avatar">{{item.initial}}</view>
+      <view class="row-main">
+        <view class="row-title">
+          {{item.name}}
+          <text class="tag tag-root" wx:if="{{item.isRoot}}">平台超管</text>
+          <text class="tag {{item.isFamilyAdmin ? 'tag-hot' : 'tag-gray'}}" wx:else>{{item.isFamilyAdmin ? '家庭超管' : '普通成员'}}</text>
+        </view>
+        <view class="row-sub">加入于 {{item.joined}}</view>
+      </view>
+      <view class="row-ops">
+        <view class="op-btn" wx:if="{{item.canSetRole}}"
+              data-id="{{item.id}}" data-name="{{item.name}}" data-admin="{{item.isFamilyAdmin}}"
+              bindtap="onToggleAdmin">{{item.isFamilyAdmin ? '取消超管' : '设为超管'}}</view>
+        <view class="op-btn danger" wx:if="{{item.canRemove}}"
+              data-id="{{item.id}}" data-name="{{item.name}}"
+              bindtap="onRemove">移出</view>
+      </view>
+    </view>
+
+    <view class="section-title">
+      <text class="t">权限说明</text>
+      <text class="s"></text>
+    </view>
+    <view class="card">
+      <view class="perm">
+        <text class="tag tag-root">平台超管</text>
+        <text class="perm-t">管理所有家庭：删除家庭、指定各家庭超管、移出任何成员（root 本人受保护，谁也不能操作）</text>
+      </view>
+      <view class="perm">
+        <text class="tag tag-hot">家庭超管</text>
+        <text class="perm-t">本家庭增删菜品、编辑配方、维护食材库、更新菜单状态、看操作日志、移出普通成员</text>
+      </view>
+      <view class="perm">
+        <text class="tag tag-gray">普通成员</text>
+        <text class="perm-t">浏览本家庭菜谱、挑选今日菜单、查看自己的记录</text>
+      </view>
+      <view class="perm-tip">新家人用家庭口令加入；创建家庭的人自动成为该家庭超级管理员。</view>
+    </view>
+    <view style="height: 40rpx"></view>
+  </block>
+</view>
+
+<ui-feedback id="ui-feedback" />

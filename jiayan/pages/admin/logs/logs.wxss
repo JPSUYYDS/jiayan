@@ -1,0 +1,65 @@
+.page {
+  padding: 24rpx 30rpx 40rpx;
+}
+
+.state {
+  padding: 120rpx 40rpx;
+  text-align: center;
+  color: #A79C90;
+  font-size: 26rpx;
+}
+
+.state .ico {
+  display: block;
+  font-size: 70rpx;
+  margin-bottom: 20rpx;
+}
+
+.log-item {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 18rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(31, 26, 23, 0.05);
+}
+
+.log-ico {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.log-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.log-line1 {
+  font-size: 27rpx;
+  color: #1F1A17;
+  line-height: 1.5;
+}
+
+.log-actor {
+  font-weight: 800;
+}
+
+.log-action {
+  margin: 0 6rpx;
+}
+
+.log-target {
+  color: #6B5F53;
+}
+
+.log-detail {
+  font-size: 23rpx;
+  color: #8A7F72;
+  margin-top: 4rpx;
+}
+
+.log-time {
+  font-size: 21rpx;
+  color: #B8AF9F;
+  margin-top: 6rpx;
+}

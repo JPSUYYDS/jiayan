@@ -1,0 +1,176 @@
+.s-ico {
+  font-size: 24rpx;
+  margin-right: 12rpx;
+  opacity: 0.7;
+}
+
+.s-input {
+  flex: 1;
+  color: #FFFFFF;
+  font-size: 25rpx;
+  height: 76rpx;
+}
+
+.s-ph {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- 模式切换 ---------- */
+.seg {
+  display: flex;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999rpx;
+  padding: 6rpx;
+  margin: 20rpx 30rpx 0;
+}
+
+.seg-item {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.75);
+  border-radius: 999rpx;
+}
+
+.seg-item.on {
+  background: #FFFFFF;
+  color: #1F1A17;
+  font-weight: 700;
+}
+
+/* ---------- 随机点菜 ---------- */
+.rand-card {
+  margin: 30rpx;
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 44rpx 30rpx 36rpx;
+  text-align: center;
+  box-shadow: 0 10rpx 40rpx rgba(31, 26, 23, 0.08);
+}
+
+.rand-thumb {
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 44rpx;
+  margin: 0 auto 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.rand-img {
+  width: 100%;
+  height: 100%;
+}
+
+.rand-emoji {
+  font-size: 110rpx;
+}
+
+.rand-card.rolling .rand-thumb {
+  animation: randShake 0.3s infinite;
+}
+
+@keyframes randShake {
+  0% { transform: rotate(-6deg) scale(0.96); }
+  50% { transform: rotate(6deg) scale(1.02); }
+  100% { transform: rotate(-6deg) scale(0.96); }
+}
+
+.rand-name {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #1F1A17;
+}
+
+.rand-desc {
+  font-size: 24rpx;
+  color: #A79C90;
+  margin-top: 10rpx;
+  min-height: 34rpx;
+}
+
+.rand-price {
+  color: #E2542C;
+  font-size: 44rpx;
+  font-weight: 800;
+  margin-top: 16rpx;
+}
+
+.rand-price .yuan {
+  font-size: 26rpx;
+}
+
+.rand-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 36rpx;
+}
+
+.rand-btn {
+  flex: 1;
+  padding: 22rpx 0;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.rand-btn.ghost {
+  background: #F5EFE9;
+  color: #1F1A17;
+}
+
+.rand-btn.brand {
+  background: #E2542C;
+  color: #FFFFFF;
+}
+
+.rand-tip {
+  text-align: center;
+  color: #A79C90;
+  font-size: 24rpx;
+  margin-top: 4rpx;
+}
+
+/* 示例菜单提示条 */
+.sample-bar {
+  display: flex;
+  align-items: center;
+  margin: 16rpx 30rpx 0;
+  background: #F7ECD8;
+  border-radius: 16rpx;
+  padding: 18rpx 24rpx;
+}
+
+.sb-ico {
+  font-size: 28rpx;
+  margin-right: 14rpx;
+}
+
+.sb-txt {
+  flex: 1;
+  font-size: 23rpx;
+  color: #8A5A2B;
+}
+
+.sb-go {
+  font-size: 23rpx;
+  color: #E2542C;
+  font-weight: 700;
+}
+
+/* 菜品实拍图 */
+.thumb.img {
+  border-radius: 20rpx;
+}
+
+/* 成本标签（替代原售价展示） */
+.cost-tag {
+  font-size: 22rpx;
+  color: #8A7F72;
+  background: #F5EFE9;
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+}

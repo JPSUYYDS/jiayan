@@ -1,0 +1,853 @@
+page {
+  min-height: 100%;
+  background: #FBF7F3;
+  color: #1B1714;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+button {
+  border-radius: 12rpx;
+}
+
+button::after {
+  border: none;
+}
+
+view,
+text,
+input,
+textarea,
+image,
+navigator,
+button {
+  box-sizing: border-box;
+  /* 关掉 WebView 对可点击元素的默认触摸高亮（点击时闪现的蓝色块/框） */
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+/* ---------- 通用容器 ---------- */
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.page-with-bar {
+  padding-bottom: 200rpx;
+}
+
+.pad {
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 34rpx 32rpx 18rpx;
+}
+
+.section-title .t {
+  font-size: 30rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+}
+
+.section-title .s {
+  font-size: 22rpx;
+  color: #A79C90;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 26rpx;
+  margin: 0 32rpx 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(60, 40, 25, 0.04);
+}
+
+/* ---------- 深色头部 ---------- */
+.hero {
+  background: linear-gradient(165deg, #241E1A 0%, #3A2C22 60%, #4C3327 100%);
+  color: #FFFFFF;
+  padding: 28rpx 32rpx 40rpx;
+  border-radius: 0 0 40rpx 40rpx;
+}
+
+.hero .hi {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 1rpx;
+}
+
+.hero .big {
+  font-size: 42rpx;
+  font-weight: 700;
+  margin: 10rpx 0 26rpx;
+  letter-spacing: 1rpx;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1rpx solid rgba(255, 255, 255, 0.14);
+  border-radius: 24rpx;
+  padding: 0 24rpx;
+  height: 76rpx;
+}
+
+.search input {
+  flex: 1;
+  color: #FFFFFF;
+  font-size: 25rpx;
+  height: 76rpx;
+}
+
+.search .ph {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 25rpx;
+}
+
+/* ---------- 分类 chips ---------- */
+.chips {
+  white-space: nowrap;
+  padding: 26rpx 32rpx 8rpx;
+  width: 100%;
+}
+
+.chip {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  border-radius: 40rpx;
+  font-size: 24rpx;
+  color: #6B6259;
+  background: #FFFFFF;
+  border: 1rpx solid #EFE6DC;
+  margin-right: 16rpx;
+}
+
+.chip.on {
+  background: #1B1714;
+  color: #FFFFFF;
+  border-color: #1B1714;
+  font-weight: 600;
+}
+
+/* ---------- 菜品卡 ---------- */
+.dish {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 30rpx;
+  padding: 20rpx;
+  margin: 0 32rpx 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(60, 40, 25, 0.04);
+}
+
+.thumb {
+  width: 170rpx;
+  height: 170rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64rpx;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+}
+
+.thumb.small {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 22rpx;
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.dish-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dish-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dish-desc {
+  font-size: 23rpx;
+  color: #A79C90;
+  margin-top: 8rpx;
+  line-height: 1.45;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.dish-foot {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 14rpx;
+}
+
+.price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #E2542C;
+}
+
+.price .yuan {
+  font-size: 22rpx;
+  margin-right: 2rpx;
+}
+
+.price-sub {
+  font-size: 21rpx;
+  color: #A79C90;
+  margin-left: 12rpx;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.add-btn {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #FF7A45, #E2542C);
+  color: #FFFFFF;
+  font-size: 34rpx;
+  line-height: 50rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 18rpx -10rpx rgba(226, 84, 44, 0.9);
+}
+
+/* ---------- 标签 ---------- */
+.tag {
+  display: inline-block;
+  padding: 3rpx 10rpx;
+  border-radius: 8rpx;
+  font-size: 18rpx;
+  font-weight: 600;
+  margin-left: 8rpx;
+  vertical-align: middle;
+}
+
+.tag-hot {
+  background: #FDECE5;
+  color: #E2542C;
+}
+
+.tag-ok {
+  background: #E4F4EA;
+  color: #2E9E5B;
+}
+
+.tag-warn {
+  background: #FDF2DC;
+  color: #C98910;
+}
+
+.tag-gray {
+  background: #F3EFEA;
+  color: #A79C90;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  height: 92rpx;
+  line-height: 92rpx; /* flex 失效时的垂直居中兜底 */
+  border-radius: 26rpx;
+  text-align: center; /* 水平居中兜底 */
+  font-size: 29rpx;
+  font-weight: 700;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.btn-brand {
+  background: linear-gradient(140deg, #FF7A45, #E2542C);
+  color: #FFFFFF;
+  box-shadow: 0 16rpx 30rpx -18rpx rgba(226, 84, 44, 0.95);
+}
+
+.btn-dark {
+  background: #1B1714;
+  color: #FFFFFF;
+}
+
+.btn-ghost {
+  background: #FFFFFF;
+  color: #1B1714;
+  border: 1rpx solid #EFE6DC;
+}
+
+.btn-sm {
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 24rpx;
+  border-radius: 18rpx;
+  padding: 0 26rpx;
+  display: inline-block;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+}
+
+/* ---------- 底部固定操作条 ---------- */
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1rpx solid #EFE6DC;
+  padding: 18rpx 32rpx;
+  padding-bottom: calc(18rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  z-index: 20;
+}
+
+/* 购物车浮动条 */
+.cart-bar {
+  position: fixed;
+  left: 28rpx;
+  right: 28rpx;
+  bottom: calc(28rpx + env(safe-area-inset-bottom));
+  height: 112rpx;
+  background: #1F1A17;
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 14rpx 0 24rpx;
+  box-shadow: 0 20rpx 40rpx -20rpx rgba(27, 23, 20, 0.85);
+  z-index: 30;
+}
+
+.cart-ico {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(140deg, #FF7A45, #E2542C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  position: relative;
+  margin-right: 20rpx;
+}
+
+.badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+  color: #E2542C;
+  font-size: 19rpx;
+  font-weight: 700;
+  line-height: 32rpx;
+  text-align: center;
+}
+
+.cart-txt {
+  flex: 1;
+  color: #FFFFFF;
+}
+
+.cart-txt .amt {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.cart-txt .sub {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.45);
+  display: block;
+  margin-top: 2rpx;
+}
+
+.cart-go {
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0 34rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(140deg, #FF7A45, #E2542C);
+  color: #FFFFFF;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+/* ---------- 列表行 ---------- */
+.row {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 22rpx 24rpx;
+  margin: 0 32rpx 18rpx;
+}
+
+.row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+.row-sub {
+  font-size: 22rpx;
+  color: #A79C90;
+  margin-top: 6rpx;
+}
+
+.row-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ---------- 数量步进器 ---------- */
+.stepper {
+  display: flex;
+  align-items: center;
+  background: #F5F0EA;
+  border-radius: 20rpx;
+  height: 76rpx;
+}
+
+.stepper .op {
+  width: 64rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  font-size: 34rpx;
+  color: #6B6259;
+}
+
+.stepper .num {
+  min-width: 44rpx;
+  text-align: center;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.stepper.sm {
+  height: 56rpx;
+  border-radius: 16rpx;
+}
+
+.stepper.sm .op {
+  width: 52rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  font-size: 28rpx;
+}
+
+.stepper.sm .num {
+  font-size: 25rpx;
+}
+
+/* ---------- 表单 ---------- */
+.field {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.field-label {
+  font-size: 21rpx;
+  color: #A79C90;
+  letter-spacing: 0.5rpx;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.field-value {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.field input {
+  font-size: 28rpx;
+  font-weight: 600;
+  width: 100%;
+  height: 48rpx;
+}
+
+.field-row {
+  display: flex;
+}
+
+.field-row .field {
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.field-row .field:last-child {
+  margin-right: 0;
+}
+
+.textarea-box {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 20rpx 24rpx;
+}
+
+.textarea-box textarea {
+  width: 100%;
+  font-size: 26rpx;
+  height: 100rpx;
+}
+
+/* ---------- 空态 / 加载 ---------- */
+.state {
+  padding: 120rpx 60rpx;
+  text-align: center;
+  color: #A79C90;
+  font-size: 26rpx;
+}
+
+.state .ico {
+  font-size: 60rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.state .retry {
+  margin-top: 28rpx;
+  color: #E2542C;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+/* ---------- 订单卡 ---------- */
+.order-card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 24rpx;
+  margin: 0 32rpx 20rpx;
+}
+
+.order-top {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  color: #A79C90;
+  margin-bottom: 14rpx;
+}
+
+.order-body {
+  font-size: 25rpx;
+  color: #6B6259;
+  line-height: 1.65;
+}
+
+.order-foot {
+  display: flex;
+  align-items: center;
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #F7F1EA;
+}
+
+.amount {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #E2542C;
+}
+
+/* ---------- 统计卡 ---------- */
+.stats {
+  display: flex;
+  margin: -50rpx 32rpx 0;
+  position: relative;
+  z-index: 5;
+}
+
+.stat {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 26rpx;
+  padding: 22rpx 18rpx;
+  margin-right: 14rpx;
+  box-shadow: 0 14rpx 30rpx -24rpx rgba(40, 25, 15, 0.9);
+}
+
+.stat:last-child {
+  margin-right: 0;
+}
+
+.stat .l {
+  font-size: 21rpx;
+  color: #A79C90;
+}
+
+.stat .v {
+  font-size: 36rpx;
+  font-weight: 700;
+  margin-top: 6rpx;
+  letter-spacing: -1rpx;
+}
+
+/* ---------- 时间轴 ---------- */
+.tl {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  margin: 0 32rpx 20rpx;
+}
+
+.tl-item {
+  display: flex;
+  position: relative;
+  padding-bottom: 34rpx;
+}
+
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+
+.tl-line {
+  position: absolute;
+  left: 15rpx;
+  top: 36rpx;
+  bottom: 0;
+  width: 2rpx;
+  background: #EFE6DC;
+}
+
+.tl-item:last-child .tl-line {
+  display: none;
+}
+
+.tl-dot {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: #EFE6DC;
+  color: #FFFFFF;
+  font-size: 18rpx;
+  line-height: 32rpx;
+  text-align: center;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.tl-item.done .tl-dot {
+  background: #2E9E5B;
+}
+
+.tl-item.now .tl-dot {
+  background: #E2542C;
+  box-shadow: 0 0 0 8rpx #FDECE5;
+}
+
+.tl-body .b {
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.tl-body .s {
+  font-size: 22rpx;
+  color: #A79C90;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.tl-item.idle .tl-body .b {
+  color: #A79C90;
+  font-weight: 600;
+}
+
+/* ---------- 分段控件 ---------- */
+.seg {
+  display: flex;
+  background: #F2ECE5;
+  border-radius: 20rpx;
+  padding: 6rpx;
+  margin: 0 32rpx 22rpx;
+}
+
+.seg-item {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: #6B6259;
+  padding: 14rpx 0;
+  border-radius: 16rpx;
+}
+
+.seg-item.on {
+  background: #FFFFFF;
+  color: #1B1714;
+  font-weight: 700;
+  box-shadow: 0 4rpx 10rpx rgba(60, 40, 25, 0.08);
+}
+
+/* ---------- 成本卡 ---------- */
+.calc {
+  background: linear-gradient(150deg, #221D19, #3A2C22);
+  color: #FFFFFF;
+  border-radius: 30rpx;
+  padding: 30rpx;
+  margin: 0 32rpx 20rpx;
+}
+
+.calc .lbl {
+  font-size: 21rpx;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 2rpx;
+}
+
+.calc .big {
+  font-size: 52rpx;
+  font-weight: 700;
+  margin: 8rpx 0 24rpx;
+  letter-spacing: -2rpx;
+}
+
+.calc .split {
+  display: flex;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.12);
+  padding-top: 22rpx;
+}
+
+.calc .split .it {
+  flex: 1;
+  font-size: 21rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.calc .split .it .v {
+  display: block;
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 700;
+  margin-top: 6rpx;
+}
+
+.calc .split .it .v.pos {
+  color: #7DDC9E;
+}
+
+.bar-track {
+  height: 10rpx;
+  border-radius: 6rpx;
+  background: rgba(255, 255, 255, 0.13);
+  margin-top: 24rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  background: linear-gradient(90deg, #5EC98A, #7DDC9E);
+}
+
+/* ---------- 配方行 ---------- */
+.ing-row {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 22rpx;
+  padding: 18rpx 22rpx;
+  margin-bottom: 16rpx;
+}
+
+.ing-name {
+  flex: 1;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.ing-qty {
+  width: 140rpx;
+  height: 56rpx;
+  background: #F7F2EC;
+  border-radius: 14rpx;
+  text-align: center;
+  font-size: 24rpx;
+  margin: 0 12rpx;
+}
+
+.ing-unit {
+  font-size: 21rpx;
+  color: #A79C90;
+  width: 36rpx;
+}
+
+.ing-cost {
+  width: 100rpx;
+  text-align: right;
+  font-size: 23rpx;
+  color: #A79C90;
+}
+
+.ing-del {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 46rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #F7F2EC;
+  color: #A79C90;
+  font-size: 28rpx;
+  margin-left: 8rpx;
+}
+
+/* ---------- 杂项 ---------- */
+.list-tip {
+  font-size: 22rpx;
+  color: #A79C90;
+  padding: 10rpx 2rpx 16rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background: #F4EDE6;
+  margin: 18rpx 0;
+}
+
+.muted {
+  color: #A79C90;
+}
+
+.brand {
+  color: #E2542C;
+}
+
+.center {
+  text-align: center;
+}
+
+.mt {
+  margin-top: 20rpx;
+}

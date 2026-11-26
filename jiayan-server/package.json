@@ -1,0 +1,27 @@
+{
+  "name": "jiayan-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "家宴点餐 · 自建服务端",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:init": "node scripts/init-db.js",
+    "deploy": "bash deploy.sh",
+    "test": "node test/smoke.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "pg-mem": "^2.8.1"
+  }
+}

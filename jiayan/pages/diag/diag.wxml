@@ -1,0 +1,40 @@
+<view class="diag-page">
+  <view class="diag-head">
+    <view class="diag-title">连接自检</view>
+    <view class="diag-sub">检查小程序能否正常访问云端数据</view>
+  </view>
+
+  <view class="diag-card" wx:if="{{!loading}}">
+    <view class="diag-row">
+      <text class="diag-k">接口地址</text>
+      <text class="diag-v mono">{{endpoint}}</text>
+    </view>
+    <view class="diag-row">
+      <text class="diag-k">AppID</text>
+      <text class="diag-v mono">{{env.appId}} {{env.envVersion}}</text>
+    </view>
+    <view class="diag-row">
+      <text class="diag-k">运行环境</text>
+      <text class="diag-v mono">{{env.platform}} · 基础库 {{env.sdk}}</text>
+    </view>
+  </view>
+
+  <view class="diag-card" wx:if="{{!loading}}">
+    <view class="step" wx:for="{{steps}}" wx:key="name">
+      <view class="step-main">
+        <text class="step-name">{{item.name}}</text>
+        <text class="step-meta">{{item.status ? item.status : 'FAIL'}} · {{item.ms}}ms</text>
+      </view>
+      <view class="step-detail mono">{{item.detail}}</view>
+    </view>
+  </view>
+
+  <view class="diag-advice" wx:if="{{!loading && advice}}">{{advice}}</view>
+
+  <view class="diag-actions" wx:if="{{!loading}}">
+    <button class="btn btn-brand" bindtap="onRetry">重新检测</button>
+    <button class="btn btn-ghost" bindtap="onCopy">复制结果</button>
+  </view>
+
+  <view class="diag-loading" wx:if="{{loading}}">检测中…</view>
+</view>

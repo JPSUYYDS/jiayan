@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "我的家庭",
+  "navigationBarBackgroundColor": "#FBF7F3",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "ui-feedback": "/components/ui-feedback/ui-feedback"
+  }
+}

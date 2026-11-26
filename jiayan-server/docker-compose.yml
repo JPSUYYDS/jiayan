@@ -1,0 +1,65 @@
+# 家宴点餐 · Docker Compose 编排（复用现有 PostgreSQL）
+#
+# 设计：不自带 db 容器，连到服务器上现有的 PostgreSQL 实例。
+#   - 通过 external 网络（默认 shared-postgres）访问现有 db 容器
+#   - init 一次性任务负责「新建 jiayan 数据库 + 建表 + 灌种子数据」
+#   - app 只连 jiayan 库，与其他项目数据完全隔离
+#   - HTTPS 由宿主机 Nginx 负责，本编排不占用 80/443
+#
+# 用法：
+#   1. 配置放宿主机 /data/jiayan/.env（挂载进容器，改完 docker restart 生效）
+#   2. compose 变量替换用的变量（DB_NETWORK / ENV_FILE）写在项目目录 .env 或 shell 环境里
+#   3. 一次性初始化：docker compose run --rm init
+#   4. 启动：docker compose up -d --build app
+
+name: jiayan
+
+services:
+  # 一次性任务：建库 + 建表 + 灌种子数据（幂等，可重复执行）
+  # 用法：docker compose run --rm init
+  init:
+    image: postgres:16-alpine
+    volumes:
+      - ./sql:/sql:ro
+      - ./scripts/docker-init.sh:/docker-init.sh:ro
+      # 复用同一份宿主机配置，避免密码两处维护
+      - ${ENV_FILE:-/data/jiayan/.env}:/app/.env:ro
+    networks:
+      - backend
+    entrypoint: ["/bin/sh", "/docker-init.sh"]
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    # 配置文件放宿主机 /data/jiayan/.env，挂载进容器 /app/.env
+    # 改完 docker restart 应用即生效，不用删容器、不用重新 up
+    volumes:
+      - ${ENV_FILE:-/data/jiayan/.env}:/app/.env:ro
+      # 图片直接放宿主机 /data/jiayan/uploads，好找好备份
+      - /data/jiayan/uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:6532/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - backend
+    expose:
+      - "6532"
+    # 映射到宿主机仅本机回环，供宿主机 Nginx 反代；不占用公网 80/443（那是 Nginx 的）
+    ports:
+      - "127.0.0.1:6532:6532"
+
+# external 网络：连现有项目的网络，使 app 能访问现有 db 容器
+# 首次部署若报「network not found」，先 docker network ls 确认网络名
+networks:
+  backend:
+    name: ${DB_NETWORK:-shared-postgres}
+    external: true

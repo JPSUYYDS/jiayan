@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "成员与权限",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "ui-feedback": "/components/ui-feedback/ui-feedback"
+  }
+}

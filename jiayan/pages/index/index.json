@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "家宴菜谱",
+  "navigationBarBackgroundColor": "#241E1A",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#241E1A",
+  "backgroundTextStyle": "light",
+  "usingComponents": {
+    "ui-feedback": "/components/ui-feedback/ui-feedback"
+  }
+}

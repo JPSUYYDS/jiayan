@@ -1,0 +1,94 @@
+<view class="page page-with-bar">
+  <view class="head-line">
+    <view class="hl-main">
+      <view class="hl-t">共 {{list.length}} 种材料</view>
+      <view class="hl-s">菜品成本都按这里的单价计算</view>
+    </view>
+    <view class="btn-sm btn-brand" data-id="" bindtap="onOpenForm">＋ 新增</view>
+  </view>
+
+  <scroll-view scroll-x="true" class="chips">
+    <view
+      class="chip {{activeCat === item ? 'on' : ''}}"
+      wx:for="{{cats}}"
+      wx:key="*this"
+      data-cat="{{item}}"
+      bindtap="onCat"
+    >{{item}}</view>
+  </scroll-view>
+
+  <view class="state" wx:if="{{loading}}">
+    <text class="ico">⏳</text>
+    加载中…
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <text class="ico">😵</text>
+    {{error}}
+  </view>
+
+  <view class="state" wx:elif="{{filtered.length === 0}}">
+    <text class="ico">🥕</text>
+    这里还没有食材
+  </view>
+
+  <block wx:else>
+    <view class="row" wx:for="{{filtered}}" wx:key="id" data-id="{{item.id}}" bindtap="onOpenForm">
+      <view class="row-main">
+        <view class="row-title">
+          {{item.name}}
+          <text class="tag tag-hot" wx:if="{{item.stock === '需采购'}}">需采购</text>
+          <text class="tag tag-warn" wx:elif="{{item.stock === '偏少'}}">偏少</text>
+        </view>
+        <view class="row-sub">{{item.category}} · 按 {{item.unit}} 计价</view>
+      </view>
+      <view class="row-right">
+        <view class="ing-price">{{item.priceText}}</view>
+        <view class="row-sub">/ {{item.unit}}</view>
+      </view>
+    </view>
+    <view style="height: 40rpx"></view>
+  </block>
+</view>
+
+<view class="mask" wx:if="{{showForm}}" bindtap="onCloseForm"></view>
+<view class="sheet {{showForm ? 'show' : ''}}" wx:if="{{showForm}}">
+  <view class="sheet-head">
+    <text class="sh-t">{{editingId ? '编辑食材' : '新增食材'}}</text>
+    <text class="sh-close" bindtap="onCloseForm">关闭</text>
+  </view>
+
+  <view class="field">
+    <text class="field-label">名称</text>
+    <input placeholder="比如：五花肉" value="{{form.name}}" bindinput="onFormName" />
+  </view>
+
+  <view class="field-row">
+    <picker class="field" mode="selector" range="{{categories}}" value="{{catIndex}}" bindchange="onFormCat">
+      <text class="field-label">分类</text>
+      <view class="field-value">{{form.category}} ›</view>
+    </picker>
+    <picker class="field" mode="selector" range="{{units}}" value="{{unitIndex}}" bindchange="onFormUnit">
+      <text class="field-label">计价单位</text>
+      <view class="field-value">{{form.unit}} ›</view>
+    </picker>
+  </view>
+
+  <view class="field-row">
+    <view class="field">
+      <text class="field-label">单价（元 / 单位）</text>
+      <input type="digit" placeholder="0.042" value="{{form.price}}" bindinput="onFormPrice" />
+    </view>
+    <picker class="field" mode="selector" range="{{stocks}}" value="{{stockIndex}}" bindchange="onFormStock">
+      <text class="field-label">库存</text>
+      <view class="field-value">{{form.stock}} ›</view>
+    </picker>
+  </view>
+
+  <view class="sheet-foot">
+    <view class="btn btn-brand flex1" bindtap="onSaveForm">保存</view>
+  </view>
+  <view class="del-line" wx:if="{{editingId}}" bindtap="onDeleteCurrent">删除该食材</view>
+</view>
+
+<ui-feedback id="ui-feedback" />

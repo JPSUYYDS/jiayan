@@ -1,0 +1,57 @@
+<view class="page page-with-bar" wx:if="{{!loading && order}}">
+  <view class="status-hero">
+    <view class="status-label">当前状态</view>
+    <view class="status-title">{{order.status}}</view>
+    <view class="status-sub">{{order.timeText}} 记录 · {{order.people}} 人用餐 · {{order.ownerName}}</view>
+    <view class="status-track"><view class="status-fill" style="width: {{progress}}%"></view></view>
+  </view>
+
+  <view class="tl">
+    <view class="tl-item {{item.state}}" wx:for="{{steps}}" wx:key="key">
+      <view class="tl-line"></view>
+      <view class="tl-dot">{{item.state === 'done' ? '✓' : ''}}</view>
+      <view class="tl-body">
+        <view class="b">{{item.title}}</view>
+        <text class="s">{{item.sub}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text class="t">本次菜品</text>
+    <text class="s">{{items.length}} 道</text>
+  </view>
+  <view class="card">
+    <view class="oi" wx:for="{{items}}" wx:key="name">
+      <text class="oi-name">{{item.name}}</text>
+      <text class="oi-qty">×{{item.qty}}</text>
+      <text class="oi-note" wx:if="{{item.note}}">{{item.note}}</text>
+      <view class="spacer"></view>
+    </view>
+    <view class="note-line" wx:if="{{order.note}}">备注：{{order.note}}</view>
+  </view>
+  <view style="height: 40rpx"></view>
+</view>
+
+<view class="state" wx:elif="{{loading}}">
+  <text class="ico">⏱</text>
+  加载中…
+</view>
+
+<view class="state" wx:else>
+  <text class="ico">😵</text>
+  {{error}}
+</view>
+
+  <view class="bar" wx:if="{{!loading && order}}">
+    <block wx:if="{{isAdmin && nextLabel}}">
+      <button class="btn btn-ghost half" bindtap="onUrge">提醒一下</button>
+      <button class="btn btn-brand half" loading="{{acting}}" bindtap="onAdvance">{{nextLabel}}</button>
+    </block>
+    <block wx:else>
+      <button class="btn btn-ghost half" bindtap="onUrge">提醒一下</button>
+      <button class="btn btn-brand half" bindtap="onAddMore">再加两道菜</button>
+    </block>
+  </view>
+
+<ui-feedback id="ui-feedback" />

@@ -1,0 +1,204 @@
+/* 头部：flex 布局只在普通 view 之间进行（button 已被隔离为透明热区） */
+.me-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40rpx 36rpx 60rpx;
+  background: linear-gradient(165deg, #1C1917, #2B2521);
+  color: #FFFFFF;
+  border-radius: 0 0 40rpx 40rpx;
+}
+
+.avatar {
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #FF7A45, #E2542C);
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 116rpx;
+  text-align: center;
+  margin-right: 26rpx;
+}
+
+.me-name {
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.me-role {
+  display: inline-block;
+  font-size: 21rpx;
+  color: rgba(255, 255, 255, 0.6);
+  border: 1rpx solid rgba(255, 255, 255, 0.16);
+  border-radius: 20rpx;
+  padding: 3rpx 14rpx;
+  margin-top: 12rpx;
+}
+
+.me-role.admin {
+  color: #FFB08F;
+  border-color: rgba(255, 122, 69, 0.4);
+  background: rgba(255, 122, 69, 0.12);
+}
+
+.admin-entry {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 30rpx;
+  padding: 26rpx;
+  margin: -34rpx 32rpx 24rpx;
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 16rpx 40rpx -28rpx rgba(40, 25, 15, 0.9);
+}
+
+.ae-ico {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 24rpx;
+  background: #FDECE5;
+  font-size: 34rpx;
+  line-height: 76rpx;
+  text-align: center;
+  margin-right: 20rpx;
+}
+
+.ae-main {
+  flex: 1;
+}
+
+.ae-title {
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.ae-sub {
+  font-size: 22rpx;
+  color: #A79C90;
+  margin-top: 6rpx;
+}
+
+.ae-arrow {
+  color: #C0B5A9;
+  font-size: 34rpx;
+}
+
+.menu-list {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  margin: 0 32rpx 22rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 26rpx;
+  border-bottom: 1rpx solid #F7F1EA;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.mi-ico {
+  font-size: 30rpx;
+  margin-right: 20rpx;
+}
+
+.mi-t {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.mi-arrow {
+  color: #C0B5A9;
+  font-size: 32rpx;
+}
+
+.foot {
+  text-align: center;
+  font-size: 21rpx;
+  color: #C0B5A9;
+  padding: 40rpx 0;
+}
+
+/* 头像视觉容器：普通 view，flex item，位置由 flex 决定（view 无默认样式干扰）。
+   overflow:hidden 把透明 button 热区可能溢出的部分裁掉，热区恒等于头像可见区 */
+.avatar-wrap {
+  position: relative;
+  width: 116rpx;
+  height: 116rpx;
+  margin: 0 26rpx 0 0;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.avatar-img {
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 50%;
+  display: block;
+}
+
+.avatar-edit {
+  position: absolute;
+  right: -2rpx;
+  bottom: -2rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #FFFFFF;
+  font-size: 18rpx;
+  text-align: center;
+  line-height: 40rpx;
+  z-index: 1;
+}
+
+/* 透明点击热区：open-type=chooseAvatar 必须由 button 承载。
+   无论 button 默认样式（margin:auto / 默认宽度等）如何作妖，
+   它都是 opacity:0 的透明层且溢出被 wrap 裁剪——视觉 100% 不受影响 */
+.avatar-hit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 116rpx;
+  height: 116rpx;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  opacity: 0;
+  z-index: 2;
+}
+.avatar-hit::after { border: none; }
+
+/* 头部信息区：flex item 占满头像右侧剩余空间，内容左对齐 */
+.me-info {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* 昵称输入（type=nickname）：占满 me-info，文字左对齐 */
+.me-name-input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  height: 52rpx;
+  line-height: 52rpx;
+  min-height: 52rpx;
+  text-align: left;
+}

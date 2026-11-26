@@ -1,0 +1,91 @@
+<view class="page">
+  <view class="a-head">
+    <view class="role-pill">● 超级管理员</view>
+    <view class="a-title">晚上好，大厨</view>
+    <view class="a-sub">{{today}} · 今日菜单已开张</view>
+  </view>
+
+  <view class="stats">
+    <view class="stat stat-link" hover-class="stat-hover" bindtap="onOpenOrders">
+      <view class="l">今日菜单</view>
+      <view class="v brand">{{orderCount}}</view>
+    </view>
+    <view class="stat stat-link" hover-class="stat-hover" bindtap="onOpenOrders">
+      <view class="l">待备菜</view>
+      <view class="v">{{pendingCount}}</view>
+    </view>
+    <view class="stat stat-link" hover-class="stat-hover" bindtap="onOpenOrders">
+      <view class="l">菜单记录</view>
+      <view class="v">{{recordCount}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text class="t">待备菜菜单</text>
+    <text class="s" bindtap="onOpenOrders">全部记录 ›</text>
+  </view>
+
+  <view class="state" wx:if="{{loading}}">
+    <text class="ico">⏳</text>
+    加载中…
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <text class="ico">😵</text>
+    {{error}}
+  </view>
+
+  <view class="state" wx:elif="{{pending.length === 0}}">
+    <text class="ico">✅</text>
+    暂时没有待备菜的菜单
+  </view>
+
+  <block wx:else>
+    <view class="order-card" wx:for="{{pending}}" wx:key="id">
+      <view class="order-top" data-id="{{item.id}}" bindtap="onOpenOrder">
+        <text>{{item.no}}</text>
+        <text class="tag tag-gray">{{item.who}} · {{item.people}}人</text>
+        <view class="spacer"></view>
+        <text>{{item.timeText}}</text>
+      </view>
+      <view class="order-body">{{item.itemsText}}</view>
+      <view class="order-foot">
+        <text class="amount">{{item.people}} 人</text>
+        <view class="spacer"></view>
+        <view class="btn-sm btn-ghost" data-id="{{item.id}}" bindtap="onReject">取消</view>
+        <view class="btn-sm btn-brand" data-id="{{item.id}}" bindtap="onAccept">开始备菜</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="section-title">
+    <text class="t">快捷管理</text>
+    <text class="s"></text>
+  </view>
+  <view class="quick">
+    <view class="q-item" bindtap="onOpenDishes">
+      <text class="q-ico">📖</text>
+      <text class="q-t">菜谱管理</text>
+    </view>
+    <view class="q-item" bindtap="onOpenIngredients">
+      <text class="q-ico">🥕</text>
+      <text class="q-t">食材库</text>
+    </view>
+    <view class="q-item" bindtap="onOpenMembers">
+      <text class="q-ico">👥</text>
+      <text class="q-t">成员</text>
+    </view>
+    <view class="q-item" bindtap="onOpenLogs">
+      <text class="q-ico">📜</text>
+      <text class="q-t">操作日志</text>
+    </view>
+    <view class="q-item" bindtap="onOpenFamilies">
+      <text class="q-ico">🏠</text>
+      <text class="q-t">我的家庭</text>
+    </view>
+  </view>
+
+  <view style="height: 50rpx"></view>
+</view>
+
+<ui-feedback id="ui-feedback" />

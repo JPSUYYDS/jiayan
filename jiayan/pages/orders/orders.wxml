@@ -1,0 +1,55 @@
+<view class="page">
+  <!-- 未登录：登录由用户自行选择 -->
+  <view class="state" wx:if="{{needLogin}}">
+    <text class="ico">🍚</text>
+    登录后可查看你的菜单记录
+    <view class="retry" bindtap="onLogin">微信一键登录</view>
+  </view>
+
+  <!-- 已登录但还没加入家庭：管理入口仅在超级管理员模式下出现 -->
+  <view class="state" wx:elif="{{noFamily && superMode}}">
+    <text class="ico">👨‍👩‍👧</text>
+    加入家庭后才能查看菜单记录
+    <view class="retry" bindtap="onGoFamily">去创建 / 加入家庭</view>
+  </view>
+
+  <view class="state" wx:elif="{{noFamily}}">
+    <text class="ico">🥢</text>
+    还没有保存过菜单
+    <view class="retry" bindtap="onGoMenu">去翻翻菜谱</view>
+  </view>
+
+  <view class="state" wx:elif="{{loading}}">
+    <text class="ico">📋</text>
+    加载中…
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <text class="ico">😵</text>
+    {{error}}
+  </view>
+
+  <view class="state" wx:elif="{{orders.length === 0}}">
+    <text class="ico">🥢</text>
+    还没有保存过菜单
+    <view class="retry" bindtap="onGoMenu">去翻翻菜谱</view>
+  </view>
+
+  <block wx:else>
+    <view class="list-head">共 {{orders.length}} 条记录</view>
+    <view class="order-card" wx:for="{{orders}}" wx:key="id" data-id="{{item.id}}" bindtap="onOpen">
+      <view class="order-top">
+        <text>{{item.no}} · {{item.timeText}}</text>
+        <view class="spacer"></view>
+        <text class="tag {{item.tagClass}}">{{item.status}}</text>
+      </view>
+      <view class="order-body">{{item.itemsText}}</view>
+      <view class="order-foot">
+        <text class="people">{{item.people}} 人用餐</text>
+        <view class="spacer"></view>
+        <text class="go">查看进度 ›</text>
+      </view>
+    </view>
+    <view style="height: 40rpx"></view>
+  </block>
+</view>

@@ -1,0 +1,150 @@
+<view class="page page-with-bar" wx:if="{{!loading && !error}}">
+  <view class="preview">
+    <view class="pv-tile" style="background:{{gradients[gradIndex]}}">{{emojis[emojiIndex]}}</view>
+    <view class="pv-main">
+      <view class="pv-name">{{name || '新菜品'}}</view>
+      <view class="pv-sub">{{category}}</view>
+    </view>
+  </view>
+
+  <view class="pad">
+    <view class="field">
+      <text class="field-label">菜品名称</text>
+      <input placeholder="比如：红烧肉" value="{{name}}" bindinput="onName" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">分类</text>
+      <picker mode="selector" range="{{categories}}" value="{{catIndex}}" bindchange="onCat">
+        <view class="field-value">{{category}} ›</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">菜品描述</text>
+      <input placeholder="一句话说清口味和做法" value="{{description}}" bindinput="onDesc" />
+    </view>
+
+    <view class="field inline">
+      <view class="flex1">
+        <text class="field-label">在菜谱中展示（上架）</text>
+        <view class="field-value sub">{{available ? '会显示在菜谱列表里' : '暂时不显示'}}</view>
+      </view>
+      <switch checked="{{available}}" color="#2E9E5B" bindchange="onAvailable" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">菜品图片</text>
+      <view class="img-box">
+        <image wx:if="{{imageDisplay}}" class="img-preview" src="{{imageDisplay}}" mode="aspectFill" />
+        <view wx:else class="img-empty" bindtap="onPickImage">
+          <text class="img-plus">📷</text>
+          <text class="img-tip">上传实拍图</text>
+        </view>
+        <view class="img-ops" wx:if="{{image}}">
+          <view class="img-op" bindtap="onPickImage">换一张</view>
+          <view class="img-op danger" bindtap="onRemoveImage">移除</view>
+        </view>
+      </view>
+      <view class="img-note">不上传图片时用下面的图标 + 配色展示</view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">图标</text>
+      <picker mode="selector" range="{{emojis}}" value="{{emojiIndex}}" bindchange="onEmoji">
+        <view class="emoji-pick">当前 {{emojis[emojiIndex]}} ›</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">配色</text>
+      <view class="swatches">
+        <view
+          class="swatch {{gradIndex === index ? 'on' : ''}}"
+          wx:for="{{gradients}}"
+          wx:key="*this"
+          data-index="{{index}}"
+          style="background:{{item}}"
+          bindtap="onGradient"
+        ></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text class="t">食材配方</text>
+    <text class="s">{{recipe.length}} 种材料 · 1 份用量</text>
+  </view>
+
+  <view class="pad">
+    <view class="ing-empty" wx:if="{{recipe.length === 0}}">
+      还没有加食材，点下面从食材库选一个
+    </view>
+
+    <view class="ing-row" wx:for="{{recipe}}" wx:key="name">
+      <text class="ing-name">{{item.name}}</text>
+      <input
+        class="ing-qty"
+        type="number"
+        value="{{item.qty}}"
+        data-index="{{index}}"
+        bindinput="onQty"
+      />
+      <text class="ing-unit">{{item.unit}}</text>
+      <text class="ing-cost">{{item.costText}}</text>
+      <view class="ing-del" data-index="{{index}}" bindtap="onRemoveIng">×</view>
+    </view>
+
+    <!-- 可搜索的食材选择面板 -->
+    <view class="ing-picker" wx:if="{{showIngPicker}}">
+      <input
+        class="ing-search"
+        placeholder="搜食材名，例如「五花」「排骨」"
+        value="{{ingSearch}}"
+        bindinput="onIngSearch"
+        focus="{{true}}"
+      />
+      <view class="ing-result" wx:for="{{ingResults}}" wx:key="name"
+            data-name="{{item.name}}" bindtap="onPickIngRow">
+        <text class="ir-name">{{item.name}}</text>
+        <text class="ir-cat">{{item.category}}</text>
+        <text class="ir-price">{{item.priceText}}</text>
+        <text class="ir-added" wx:if="{{item.inRecipe}}">已加 ✓</text>
+      </view>
+      <view class="ing-none" wx:if="{{ingResults.length === 0}}">没找到食材，先去「食材库」添加</view>
+    </view>
+
+    <view class="btn btn-ghost add-ing" bindtap="onToggleIngPicker">
+      {{showIngPicker ? '收起选择面板' : '＋ 从食材库添加（可搜索）'}}
+    </view>
+  </view>
+
+  <view style="height: 30rpx"></view>
+
+  <view class="calc">
+    <view class="lbl">食材成本合计（参考）</view>
+    <view class="big">{{costText}}</view>
+    <view class="calc-tip">成本由配方用量 × 食材单价实时估算，用于买菜参考</view>
+  </view>
+
+  <view class="del-line" wx:if="{{id}}" bindtap="onDelete">删除这道菜</view>
+  <view style="height: 60rpx"></view>
+</view>
+
+<view class="state" wx:elif="{{loading}}">
+  <text class="ico">⏳</text>
+  加载中…
+</view>
+
+<view class="state" wx:else>
+  <text class="ico">😵</text>
+  {{error}}
+</view>
+
+<view class="bar" wx:if="{{!loading && !error}}">
+  <button class="btn btn-brand save-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave">
+    保存菜品
+  </button>
+</view>
+
+<ui-feedback id="ui-feedback" />

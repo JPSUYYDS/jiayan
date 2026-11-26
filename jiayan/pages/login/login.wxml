@@ -1,0 +1,30 @@
+<view class="login-page">
+  <view class="login-head">
+    <view class="logo">🍚</view>
+    <view class="name">家宴</view>
+    <view class="slogan">家里的小饭馆 · 想吃什么点什么</view>
+  </view>
+
+  <view class="login-card">
+    <view class="login-title">欢迎回家</view>
+    <view class="login-sub">微信一键登录，不用记密码</view>
+
+    <view class="err" wx:if="{{error}}">{{error}}</view>
+
+    <button
+      class="btn btn-brand login-submit"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+      bindtap="onWechatLogin"
+    >
+      {{loading ? '登录中…' : '微信一键登录'}}
+    </button>
+
+    <view class="login-diag" bindtap="onDiagnose">连不上？点这里诊断</view>
+  </view>
+
+  <view class="login-foot">
+    <view>第一位登录的人会成为超级管理员</view>
+    <view>登录后同步你的菜谱和菜单数据</view>
+  </view>
+</view>

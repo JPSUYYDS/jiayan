@@ -1,0 +1,83 @@
+<view class="page">
+  <!-- 未登录：浏览无需登录，登录由用户自行选择 -->
+  <view class="state" wx:if="{{!member}}">
+    <text class="ico">🍚</text>
+    登录后可查看个人信息与菜单记录
+    <view class="retry" bindtap="onLogin">微信一键登录</view>
+  </view>
+
+  <block wx:else>
+  <view class="me-head">
+    <!-- 头像视觉层：普通 view/image 绘制，不受原生 button 默认样式影响 -->
+    <view class="avatar-wrap">
+      <image wx:if="{{member.avatar}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar">{{initial}}</view>
+      <view class="avatar-edit">改</view>
+      <!-- button 只是透明点击热区：open-type=chooseAvatar 必须由 button 承载 -->
+      <button class="avatar-hit" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar"></button>
+    </view>
+    <view class="me-info">
+      <input
+        class="me-name-input"
+        type="nickname"
+        value="{{member.name}}"
+        placeholder="昵称"
+        bindblur="onNameBlur"
+        bindconfirm="onNameBlur"
+      />
+      <view class="me-role {{isAdmin ? 'admin' : ''}}" wx:if="{{superMode}}">{{isRoot ? '平台超级管理员' : (isAdmin ? '家庭超级管理员' : '普通成员')}}</view>
+    </view>
+  </view>
+
+  <!-- 家庭/管理入口：默认隐藏，三击下方版本号开启；菜谱管理仅管理员可见 -->
+  <block wx:if="{{superMode}}">
+  <view class="admin-entry" bindtap="onGoFamily">
+    <view class="ae-ico">🏠</view>
+    <view class="ae-main">
+      <view class="ae-title">我的家庭</view>
+      <view class="ae-sub">{{familyName ? '当前：' + familyName + '，点击切换/创建/加入' : '创建家庭或用口令加入'}}</view>
+    </view>
+    <text class="ae-arrow">›</text>
+  </view>
+
+  <view class="admin-entry" wx:if="{{isAdmin || isRoot}}" bindtap="onGoAdmin">
+    <view class="ae-ico">📊</view>
+    <view class="ae-main">
+      <view class="ae-title">菜谱管理</view>
+      <view class="ae-sub">管菜谱、看菜单记录、维护食材库</view>
+    </view>
+    <text class="ae-arrow">›</text>
+  </view>
+  </block>
+
+  <view class="menu-list">
+    <view class="menu-item" bindtap="onGoOrders">
+      <text class="mi-ico">📋</text>
+      <text class="mi-t">我的菜单记录</text>
+      <text class="mi-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onClearCart">
+      <text class="mi-ico">🧺</text>
+      <text class="mi-t">清空今日菜单</text>
+      <text class="mi-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-item" bindtap="onDiagnose">
+      <text class="mi-ico">🩺</text>
+      <text class="mi-t">连接自检</text>
+      <text class="mi-arrow">›</text>
+    </view>
+    <view class="menu-item" wx:if="{{member}}" bindtap="onLogout">
+      <text class="mi-ico">↩️</text>
+      <text class="mi-t">退出登录</text>
+      <text class="mi-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="foot" bindtap="onVersionTap">家宴菜谱 v{{version}}</view>
+  </block>
+</view>
+
+<ui-feedback id="ui-feedback" />

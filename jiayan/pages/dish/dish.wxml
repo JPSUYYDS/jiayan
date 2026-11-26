@@ -1,0 +1,66 @@
+<view class="page page-with-bar" wx:if="{{!loading && dish}}">
+  <view class="d-hero" style="background:{{dish.gradient}}">
+    <image wx:if="{{dish.image}}" class="d-photo" src="{{dish.image}}" mode="aspectFill" bindtap="onPreviewImage" />
+    <text wx:else class="d-emoji">{{dish.emoji}}</text>
+  </view>
+
+  <view class="sheet">
+    <view class="d-head">
+      <view class="d-name">{{dish.name}}</view>
+      <view class="d-sub">{{dish.category}} · 做过 {{dish.sold}} 次</view>
+    </view>
+    <view class="d-desc">{{dish.description}}</view>
+
+    <view class="section-title">
+      <text class="t">食材清单</text>
+      <text class="s">1 份用量</text>
+    </view>
+    <view class="card mat-card">
+      <view class="mat-row" wx:for="{{materials}}" wx:key="name">
+        <view class="dot"></view>
+        <text class="mat-name">{{item.name}}</text>
+        <text class="mat-qty">{{item.qty}} {{item.unit}}</text>
+        <text class="mat-cost">{{item.costText}}</text>
+      </view>
+      <view class="mat-total">
+        <text>食材成本合计（参考）</text>
+        <text class="mat-total-v">{{costText}}</text>
+      </view>
+    </view>
+
+    <view class="section-title">
+      <text class="t">口味偏好</text>
+      <text class="s">可不选</text>
+    </view>
+    <view class="pad opt-row">
+      <view
+        class="opt {{optIndex === index ? 'on' : ''}}"
+        wx:for="{{options}}"
+        wx:key="*this"
+        data-index="{{index}}"
+        bindtap="onOpt"
+      >{{item}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="state" wx:elif="{{loading}}">
+  <text class="ico">🍳</text>
+  加载中…
+</view>
+
+<view class="state" wx:else>
+  <text class="ico">😵</text>
+  {{error}}
+</view>
+
+<view class="bar" wx:if="{{!loading && dish}}">
+  <view class="stepper">
+    <view class="op" bindtap="onMinus">−</view>
+    <view class="num">{{qty}}</view>
+    <view class="op" bindtap="onPlus">+</view>
+  </view>
+  <button class="btn btn-brand add-cart" bindtap="onAdd">加入今日菜单 · {{qtyText}}</button>
+</view>
+
+<ui-feedback id="ui-feedback" />

@@ -1,0 +1,6 @@
+{
+  "name": "jiayan-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "家宴点餐 · 微信小程序（调用自建服务端）"
+}

@@ -1,0 +1,170 @@
+/* 遮罩 */
+.uf-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(20, 14, 10, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: uf-fade-in 0.16s ease-out;
+}
+.uf-mask.uf-out {
+  opacity: 0;
+  transition: opacity 0.14s ease-in;
+}
+
+/* 弹窗卡片 */
+.uf-sheet {
+  width: 600rpx;
+  background: #FFFDFB;
+  border-radius: 32rpx;
+  padding: 44rpx 36rpx 28rpx;
+  box-sizing: border-box;
+  animation: uf-pop-in 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.uf-sheet.uf-out {
+  transform: scale(0.92);
+  opacity: 0;
+  transition: all 0.14s ease-in;
+}
+
+.uf-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1F1A17;
+  text-align: center;
+}
+
+.uf-content {
+  margin-top: 20rpx;
+  font-size: 27rpx;
+  line-height: 1.6;
+  color: #6B5F55;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* 弹窗内输入框（editable 模式） */
+.uf-input {
+  margin-top: 30rpx;
+  width: 100%;
+  box-sizing: border-box;
+  height: 88rpx;
+  padding: 0 26rpx;
+  background: #F7F1EA;
+  border-radius: 20rpx;
+  font-size: 29rpx;
+  color: #1F1A17;
+  text-align: center;
+}
+.uf-ph {
+  color: #B8AC9F;
+}
+
+.uf-btns {
+  margin-top: 40rpx;
+  display: flex;
+  align-items: center;
+}
+
+.uf-btn {
+  flex: 1;
+  height: 84rpx;
+  border-radius: 24rpx;
+  font-size: 29rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.uf-cancel {
+  flex: 1;
+  margin-right: 20rpx;
+  background: #F3EDE7;
+  color: #4A413A;
+}
+.uf-confirm {
+  background: #E2542C;
+  color: #FFFFFF;
+}
+.uf-danger {
+  background: #E2542C;
+  color: #FFFFFF;
+}
+.uf-hover {
+  opacity: 0.85;
+}
+
+/* 轻提示（顶部下滑式） */
+.uf-toast {
+  position: fixed;
+  top: 120rpx;
+  left: 50%;
+  z-index: 9100;
+  transform: translate(-50%, -24rpx);
+  max-width: 70%;
+  box-sizing: border-box;
+  padding: 20rpx 36rpx;
+  background: rgba(31, 26, 23, 0.92);
+  border-radius: 18rpx;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+.uf-toast-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.uf-toast-text {
+  font-size: 26rpx;
+  color: #FFF8F2;
+  line-height: 1.5;
+  display: block;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* 自定义加载中 */
+.uf-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.uf-sheet-loading {
+  min-width: 220rpx;
+  padding: 36rpx 44rpx;
+  background: rgba(31, 26, 23, 0.9);
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.uf-spinner {
+  width: 52rpx;
+  height: 52rpx;
+  border: 6rpx solid rgba(255, 248, 242, 0.25);
+  border-top-color: #FFF8F2;
+  border-radius: 50%;
+  animation: uf-spin 0.8s linear infinite;
+}
+.uf-loading-text {
+  margin-top: 18rpx;
+  font-size: 25rpx;
+  color: #FFF8F2;
+}
+@keyframes uf-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes uf-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes uf-pop-in {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/dish/dish",
+    "pages/cart/cart",
+    "pages/order/order",
+    "pages/orders/orders",
+    "pages/me/me",
+    "pages/login/login",
+    "pages/diag/diag",
+    "pages/admin/index/index",
+    "pages/admin/orders/orders",
+    "pages/admin/dishes/dishes",
+    "pages/admin/dish-edit/dish-edit",
+    "pages/admin/ingredients/ingredients",
+    "pages/admin/logs/logs",
+    "pages/family/family",
+    "pages/admin/members/members"
+  ],
+  "window": {
+    "navigationBarTitleText": "家宴菜谱",
+    "navigationBarBackgroundColor": "#1F1A17",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FBF7F3",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#A79C90",
+    "selectedColor": "#E2542C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "菜谱",
+        "iconPath": "images/tabbar/book.png",
+        "selectedIconPath": "images/tabbar/book-active.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "记录",
+        "iconPath": "images/tabbar/list.png",
+        "selectedIconPath": "images/tabbar/list-active.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "images/tabbar/me.png",
+        "selectedIconPath": "images/tabbar/me-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

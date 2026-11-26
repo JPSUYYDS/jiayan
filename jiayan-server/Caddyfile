@@ -1,0 +1,18 @@
+# 家宴点餐 · 反代配置（Caddy）
+# 自动申请并续期 Let's Encrypt 证书，无需手动配置 HTTPS
+# DOMAIN 从 .env 注入，例如 order.example.com
+
+{$DOMAIN} {
+    # API 与上传的菜品图片都反代到 app
+    handle /api/* {
+        reverse_proxy app:3000
+    }
+    handle /uploads/* {
+        reverse_proxy app:3000
+    }
+    handle {
+        respond 404
+    }
+
+    encode gzip
+}

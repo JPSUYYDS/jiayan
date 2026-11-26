@@ -1,0 +1,54 @@
+<view class="page">
+  <view class="seg">
+    <view
+      class="seg-item {{active === item ? 'on' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="*this"
+      data-tab="{{item}}"
+      bindtap="onTab"
+    >{{item}}</view>
+  </view>
+
+  <view class="state" wx:if="{{loading}}">
+    <text class="ico">⏳</text>
+    加载中…
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <text class="ico">😵</text>
+    {{error}}
+  </view>
+
+  <view class="state" wx:elif="{{list.length === 0}}">
+    <text class="ico">🍽</text>
+    没有{{active}}的记录
+  </view>
+
+  <block wx:else>
+    <view class="order-card" wx:for="{{list}}" wx:key="id">
+      <view class="order-top" data-id="{{item.id}}" bindtap="onOpen">
+        <text>{{item.no}}</text>
+        <text class="tag tag-gray">{{item.who}} · {{item.people}}人</text>
+        <view class="spacer"></view>
+        <text>{{item.timeText}}</text>
+      </view>
+      <view class="order-body">{{item.itemsText}}</view>
+      <view class="note-line" wx:if="{{item.note}}">备注：{{item.note}}</view>
+      <view class="order-foot">
+        <text class="amount">{{item.people}} 人</text>
+        <view class="spacer"></view>
+        <view
+          wx:if="{{item.nextText}}"
+          class="btn-sm btn-brand"
+          data-id="{{item.id}}"
+          data-status="{{item.status}}"
+          bindtap="onAdvance"
+        >{{item.nextText}}</view>
+        <text wx:else class="done-tip">已完成</text>
+      </view>
+    </view>
+    <view style="height: 40rpx"></view>
+  </block>
+</view>
+
+<ui-feedback id="ui-feedback" />

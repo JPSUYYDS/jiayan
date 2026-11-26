@@ -1,0 +1,44 @@
+.people-card {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+}
+
+.cart-stepper {
+  margin-top: 10rpx;
+}
+
+.ta-ph {
+  color: #C0B5A9;
+  font-size: 26rpx;
+}
+
+.clear-line {
+  text-align: center;
+  font-size: 24rpx;
+  color: #A79C90;
+  padding: 26rpx 0 10rpx;
+}
+
+.total-label {
+  font-size: 21rpx;
+  color: #A79C90;
+}
+
+.total-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #E2542C;
+  letter-spacing: -1rpx;
+}
+
+.submit-btn {
+  width: 300rpx;
+  height: 88rpx;
+  line-height: 88rpx; /* flex 失效兜底 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}

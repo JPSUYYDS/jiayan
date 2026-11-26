@@ -1,0 +1,41 @@
+<!-- 自定义确认弹窗 -->
+<view wx:if="{{modal}}" class="uf-mask {{closing ? 'uf-out' : ''}}" catchtouchmove="noop">
+  <view class="uf-sheet {{closing ? 'uf-out' : ''}}" catchtap="noop">
+    <view class="uf-title">{{modal.title}}</view>
+    <view class="uf-content" wx:if="{{modal.content}}">{{modal.content}}</view>
+    <input
+      wx:if="{{modal.editable}}"
+      class="uf-input"
+      value="{{modal.value}}"
+      placeholder="{{modal.placeholder}}"
+      placeholder-class="uf-ph"
+      focus="{{modal.focus}}"
+      confirm-type="done"
+      bindinput="onInput"
+      bindconfirm="onConfirm"
+    />
+    <view class="uf-btns">
+      <view wx:if="{{modal.showCancel}}" class="uf-btn uf-cancel" hover-class="uf-hover" bindtap="onCancel">
+        {{modal.cancelText}}
+      </view>
+      <view
+        class="uf-btn {{modal.danger ? 'uf-danger' : 'uf-confirm'}}"
+        hover-class="uf-hover"
+        bindtap="onConfirm"
+      >{{modal.confirmText}}</view>
+    </view>
+  </view>
+</view>
+
+<!-- 自定义轻提示 -->
+<view wx:if="{{toast}}" class="uf-toast {{toastShow ? 'uf-toast-show' : ''}}">
+  <text class="uf-toast-text">{{toast.title}}</text>
+</view>
+
+<!-- 自定义加载中 -->
+<view wx:if="{{loadingTitle}}" class="uf-loading" catchtouchmove="noop">
+  <view class="uf-sheet-loading">
+    <view class="uf-spinner"></view>
+    <text class="uf-loading-text">{{loadingTitle}}</text>
+  </view>
+</view>

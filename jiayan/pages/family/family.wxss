@@ -1,0 +1,189 @@
+.page {
+  padding: 30rpx 30rpx 60rpx;
+}
+
+.state {
+  padding: 120rpx 40rpx;
+  text-align: center;
+  color: #A79C90;
+  font-size: 26rpx;
+}
+
+.state .ico {
+  display: block;
+  font-size: 70rpx;
+  margin-bottom: 20rpx;
+}
+
+.hint-card,
+.section {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 26rpx;
+  box-shadow: 0 6rpx 24rpx rgba(31, 26, 23, 0.06);
+}
+
+.hint-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #1F1A17;
+}
+
+.hint-sub {
+  font-size: 24rpx;
+  color: #A79C90;
+  margin: 12rpx 0 20rpx;
+}
+
+.hint-btn {
+  width: 100%;
+}
+
+.sec-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #1F1A17;
+  margin-bottom: 20rpx;
+}
+
+.sec-tip {
+  font-size: 22rpx;
+  color: #A79C90;
+  margin-top: 14rpx;
+}
+
+.fam-item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #F0EAE3;
+}
+
+.fam-item:last-child {
+  border-bottom: none;
+}
+
+.fam-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.fam-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1F1A17;
+}
+
+.fam-tag {
+  display: inline-block;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #E2542C;
+  background: #FDEEE7;
+  border-radius: 8rpx;
+  padding: 2rpx 10rpx;
+  margin-left: 10rpx;
+}
+
+.fam-tag.admin {
+  color: #8A5A2B;
+  background: #F7ECD8;
+}
+
+.fam-sub {
+  font-size: 22rpx;
+  color: #A79C90;
+  margin-top: 6rpx;
+}
+
+.fam-arrow {
+  color: #C9C0B6;
+  font-size: 36rpx;
+  margin-left: 12rpx;
+}
+
+.fam-empty {
+  padding: 30rpx 0;
+  text-align: center;
+  color: #A79C90;
+  font-size: 24rpx;
+}
+
+.fam-actions {
+  padding-top: 16rpx;
+}
+
+.fam-ops {
+  display: flex;
+  gap: 12rpx;
+}
+
+.row {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.ipt {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  background: #F7F3EE;
+  border-radius: 14rpx;
+  padding: 0 22rpx;
+  font-size: 26rpx;
+  color: #1F1A17;
+}
+
+.go {
+  background: #E2542C;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 700;
+  border-radius: 14rpx;
+  padding: 18rpx 30rpx;
+}
+
+.mini-btn {
+  display: inline-block;
+  font-size: 24rpx;
+  color: #1F1A17;
+  background: #F5EFE9;
+  border-radius: 999rpx;
+  padding: 14rpx 26rpx;
+}
+
+.mini-btn.sm {
+  padding: 8rpx 18rpx;
+  font-size: 22rpx;
+}
+
+.mini-btn.danger {
+  color: #FFFFFF;
+  background: #E2542C;
+}
+
+.foot {
+  text-align: center;
+  color: #A79C90;
+  font-size: 22rpx;
+  padding: 20rpx 0;
+}
+
+/* 退出家庭按钮 */
+.fam-leave {
+  font-size: 22rpx;
+  color: #E2542C;
+  border: 1rpx solid #F8C7B4;
+  border-radius: 999rpx;
+  padding: 8rpx 20rpx;
+  margin: 0 4rpx 0 12rpx;
+  flex-shrink: 0;
+}
+
+/* 复制口令按钮：与退出并列，中性配色 */
+.fam-leave.copy {
+  color: #6B5F55;
+  border-color: #DCD2C7;
+}

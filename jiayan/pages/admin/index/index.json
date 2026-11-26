@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "管理台",
+  "navigationBarBackgroundColor": "#1C1917",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "ui-feedback": "/components/ui-feedback/ui-feedback"
+  }
+}

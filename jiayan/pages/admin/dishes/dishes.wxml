@@ -1,0 +1,46 @@
+<view class="page">
+  <view class="head-line">
+    <view class="hl-main">
+      <view class="hl-t">共 {{list.length}} 道菜</view>
+      <view class="hl-s">{{onlineCount}} 道菜谱在展示中</view>
+    </view>
+    <view class="btn-sm btn-brand" bindtap="onCreate">＋ 新增菜品</view>
+  </view>
+
+  <view class="state" wx:if="{{loading}}">
+    <text class="ico">⏳</text>
+    加载中…
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <text class="ico">😵</text>
+    {{error}}
+  </view>
+
+  <view class="state" wx:elif="{{list.length === 0}}">
+    <text class="ico">📖</text>
+    还没有菜品，先加一道吧
+  </view>
+
+  <block wx:else>
+    <view class="row" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onEdit">
+      <image wx:if="{{item.image}}" class="thumb small img" src="{{item.image}}" mode="aspectFill" />
+      <view wx:else class="thumb small" style="background:{{item.gradient}}">{{item.emoji}}</view>
+      <view class="row-main">
+        <view class="row-title">{{item.name}}</view>
+        <view class="row-sub">成本约 {{item.costText}} · {{item.recipeCount}} 种食材</view>
+      </view>
+      <switch
+        class="sw"
+        checked="{{item.available}}"
+        color="#2E9E5B"
+        data-id="{{item.id}}"
+        catchtap="noop"
+        bindchange="onToggle"
+      />
+    </view>
+    <view style="height: 40rpx"></view>
+  </block>
+</view>
+
+<ui-feedback id="ui-feedback" />

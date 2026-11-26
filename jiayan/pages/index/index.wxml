@@ -1,0 +1,126 @@
+<view class="page">
+  <view class="hero">
+    <view class="hi">今晚 · 家中餐桌</view>
+    <view class="big">今晚吃点什么？</view>
+    <view class="search">
+      <text class="s-ico">🔍</text>
+      <input
+        class="s-input"
+        placeholder="搜菜名 / 食材，例如「番茄」"
+        placeholder-class="s-ph"
+        value="{{keyword}}"
+        bindinput="onSearch"
+        confirm-type="search"
+      />
+    </view>
+  </view>
+
+  <!-- 游客：示例菜谱提示条；已登录无家庭时「去创建/加入」仅在超级管理员模式出现 -->
+  <view class="sample-bar" wx:if="{{isSample && (!noFamily || superMode)}}" bindtap="onGoFamily">
+    <text class="sb-ico">{{noFamily ? '🏠' : '👀'}}</text>
+    <text class="sb-txt">{{noFamily ? '先看看示例菜谱' : '示例菜谱 · 登录后看自己的菜'}}</text>
+    <text class="sb-go">{{noFamily ? '去创建/加入 ›' : '去登录 ›'}}</text>
+  </view>
+
+  <!-- 顶部模式切换：菜谱 / 随机推荐 -->
+  <view class="seg">
+    <view class="seg-item {{mode === 'menu' ? 'on' : ''}}" data-mode="menu" bindtap="onMode">📖 菜谱</view>
+    <view class="seg-item {{mode === 'random' ? 'on' : ''}}" data-mode="random" bindtap="onMode">🎲 今天吃啥</view>
+  </view>
+
+  <block wx:if="{{mode === 'menu'}}">
+  <scroll-view scroll-x="true" class="chips" enable-flex="false">
+    <view
+      class="chip {{activeCat === item ? 'on' : ''}}"
+      wx:for="{{cats}}"
+      wx:key="*this"
+      data-cat="{{item}}"
+      bindtap="onCat"
+    >{{item}}</view>
+  </scroll-view>
+
+  <view class="state" wx:if="{{loading}}">
+    <text class="ico">🍳</text>
+    正在翻开菜谱…
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <text class="ico">😵</text>
+    {{error}}
+    <view class="retry" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <view class="state" wx:elif="{{list.length === 0}}">
+    <text class="ico">🥢</text>
+    没有找到这道菜
+  </view>
+
+  <block wx:else>
+    <view class="dish" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onOpenDish">
+      <image wx:if="{{item.image}}" class="thumb img" src="{{item.image}}" mode="aspectFill" />
+      <view wx:else class="thumb" style="background:{{item.gradient}}">{{item.emoji}}</view>
+      <view class="dish-main">
+        <view class="dish-title">
+          {{item.name}}
+          <text class="tag tag-hot" wx:if="{{item.hot}}">招牌</text>
+          <text class="tag tag-gray">{{item.category}}</text>
+        </view>
+        <view class="dish-desc">{{item.description}}</view>
+        <view class="dish-foot">
+          <text class="price-sub">做过 {{item.sold}} 次</text>
+          <text class="cost-tag">成本约 {{item.costText}}</text>
+          <view class="spacer"></view>
+          <view class="add-btn" data-id="{{item.id}}" catchtap="onAdd">+</view>
+        </view>
+      </view>
+    </view>
+    <view style="height: 180rpx"></view>
+  </block>
+  </block>
+
+  <!-- 随机推荐面板 -->
+  <block wx:else>
+    <scroll-view scroll-x="true" class="chips" enable-flex="false">
+      <view
+        class="chip {{randCat === item ? 'on' : ''}}"
+        wx:for="{{cats}}"
+        wx:key="*this"
+        data-cat="{{item}}"
+        bindtap="onRandCat"
+      >{{item === '全部' ? '全都来' : item}}</view>
+    </scroll-view>
+
+    <view class="rand-card {{rolling ? 'rolling' : ''}}" wx:if="{{randDish}}">
+      <view class="rand-thumb" style="background:{{randDish.gradient}}">
+        <image wx:if="{{randDish.image}}" class="rand-img" src="{{randDish.image}}" mode="aspectFill" />
+        <text wx:else class="rand-emoji">{{randDish.emoji}}</text>
+      </view>
+      <view class="rand-name">{{randDish.name}}</view>
+      <view class="rand-desc">{{randDish.description || '就决定是它了！'}}</view>
+      <view class="rand-price">成本约 {{randDish.costText}}</view>
+      <view class="rand-actions">
+        <view class="rand-btn ghost" bindtap="onRoll">{{rolling ? '转动中…' : '🎲 换一个'}}</view>
+        <view class="rand-btn brand" bindtap="onRandAdd">+ 加入今日菜单</view>
+      </view>
+    </view>
+
+    <view class="state" wx:else>
+      <text class="ico">🎲</text>
+      {{loading ? '正在备菜…' : '这个分类下没有菜，换一个试试'}}
+    </view>
+
+    <view class="rand-tip">今天吃什么？交给天意 👆</view>
+    <view style="height: 180rpx"></view>
+  </block>
+
+  <view class="cart-bar" wx:if="{{cart.count > 0}}" bindtap="onGoCart">
+    <view class="cart-ico">🧺<view class="badge">{{cart.count}}</view></view>
+    <view class="cart-txt">
+      <text class="amt">今日菜单</text>
+      <text class="sub">已选 {{cart.count}} 道</text>
+    </view>
+    <view class="cart-go">去看看</view>
+  </view>
+</view>
+
+<ui-feedback id="ui-feedback" />

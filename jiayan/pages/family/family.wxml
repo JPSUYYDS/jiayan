@@ -1,0 +1,87 @@
+<view class="page">
+  <view class="state" wx:if="{{loading}}">
+    <text class="ico">⏳</text>
+    加载中…
+  </view>
+
+  <block wx:else>
+    <!-- 游客提示 -->
+    <view class="hint-card" wx:if="{{!member}}">
+      <view class="hint-title">先登录，再建家</view>
+      <view class="hint-sub">登录后可以创建自己的家庭，或用家庭口令加入家人的家庭</view>
+      <button class="btn btn-brand hint-btn" bindtap="onGoLogin">微信一键登录</button>
+    </view>
+
+    <!-- 我的家庭 -->
+    <view class="section" wx:if="{{member}}">
+      <view class="sec-title">我的家庭</view>
+      <view class="fam-item {{familyId === item.id ? 'on' : ''}}"
+            wx:for="{{families}}" wx:key="id"
+            data-id="{{item.id}}" bindtap="onSwitch">
+        <view class="fam-main">
+          <view class="fam-name">
+            {{item.name}}
+            <text class="fam-tag" wx:if="{{familyId === item.id}}">当前</text>
+            <text class="fam-tag admin" wx:if="{{item.role === 'admin'}}">超管</text>
+          </view>
+          <view class="fam-sub">{{item.role === 'admin' ? '我是家庭超级管理员' : '普通成员'}}{{item.invite_code ? ' · 口令 ' + item.invite_code : ''}}</view>
+        </view>
+        <view class="fam-leave copy" wx:if="{{item.invite_code}}" catchtap="onCopyCode" data-code="{{item.invite_code}}">复制</view>
+        <view class="fam-leave" catchtap="onLeave" data-id="{{item.id}}" data-name="{{item.name}}">退出</view>
+        <text class="fam-arrow">›</text>
+      </view>
+      <view class="fam-empty" wx:if="{{families.length === 0}}">还没有加入任何家庭</view>
+      <view class="fam-actions" wx:if="{{familyId}}">
+        <view class="mini-btn" bindtap="onCopyInvite">📋 复制当前家庭口令</view>
+      </view>
+    </view>
+
+    <!-- 创建 / 加入 -->
+    <view class="section" wx:if="{{member}}">
+      <view class="sec-title">创建新家庭</view>
+      <view class="row">
+        <input class="ipt" placeholder="家庭名，例如「我家」" value="{{newFamilyName}}"
+               bindinput="onCreateInput" />
+        <view class="go" bindtap="onCreate">创建</view>
+      </view>
+      <view class="sec-tip">你创建的家庭，你就是它的超级管理员</view>
+    </view>
+
+    <view class="section" wx:if="{{member}}">
+      <view class="sec-title">用家庭口令加入</view>
+      <view class="row">
+        <input class="ipt" placeholder="输入 8 位口令" value="{{inviteInput}}"
+               bindinput="onInviteInput" />
+        <view class="go" bindtap="onJoin">加入</view>
+      </view>
+    </view>
+
+    <!-- 平台超管：全部家庭 -->
+    <view class="section" wx:if="{{member && isRoot}}">
+      <view class="sec-title" bindtap="onToggleRoot">{{showRoot ? '▾' : '▸'}} 平台管理 · 全部家庭</view>
+      <block wx:if="{{showRoot}}">
+        <view class="fam-item" wx:for="{{allFamilies}}" wx:key="id">
+          <view class="fam-main">
+            <view class="fam-name">
+              {{item.name}}
+              <text class="fam-tag" wx:if="{{item.is_demo}}">示例</text>
+              <text class="fam-tag" wx:if="{{item.id === familyId}}">当前</text>
+            </view>
+            <view class="fam-sub">{{item.member_count}} 位成员 · {{item.dish_count}} 道菜 · 口令 {{item.invite_code}}</view>
+          </view>
+          <view class="fam-ops">
+            <view class="mini-btn sm" data-code="{{item.invite_code}}" catchtap="onCopyCode">复制</view>
+            <view class="mini-btn sm" data-id="{{item.id}}" catchtap="onRootManage">管理</view>
+            <view class="mini-btn sm danger" wx:if="{{!item.is_demo}}"
+                  data-id="{{item.id}}" catchtap="onDeleteFamily">删除</view>
+          </view>
+        </view>
+        <view class="sec-tip">点「管理」后，菜单/成员/日志等管理台都作用于该家庭</view>
+      </block>
+    </view>
+
+    <view class="foot">家庭之间数据完全隔离，互不可见</view>
+  </block>
+</view>
+
+<ui-feedback id="ui-feedback" />

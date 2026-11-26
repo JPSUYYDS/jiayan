@@ -1,0 +1,17 @@
+.list-head {
+  font-size: 22rpx;
+  color: #A79C90;
+  padding: 26rpx 32rpx 16rpx;
+  letter-spacing: 1rpx;
+}
+
+.people {
+  font-size: 22rpx;
+  color: #A79C90;
+  margin-left: 14rpx;
+}
+
+.go {
+  font-size: 23rpx;
+  color: #A79C90;
+}
